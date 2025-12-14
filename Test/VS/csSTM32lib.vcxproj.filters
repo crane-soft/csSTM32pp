@@ -1,0 +1,115 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>cpp;c;cc;cxx;c++;cppm;ixx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    </Filter>
+    <Filter Include="lib">
+      <UniqueIdentifier>{4ca50afd-2503-4074-b6a5-688664607a0b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="lib\Drivers">
+      <UniqueIdentifier>{a4e1ce72-ecf8-4be4-8c8f-7cfc93c05265}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="lib\Cortex-M0">
+      <UniqueIdentifier>{356c38b8-5916-4d85-a1ac-29d39d94111e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="lib\MCU">
+      <UniqueIdentifier>{3996d545-aecc-415f-a1a7-7d0fb7ef5f42}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="lib\RegFields">
+      <UniqueIdentifier>{b53e0d53-cc4c-4fb5-9ea2-6c63c6c972a4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="lib\SFR">
+      <UniqueIdentifier>{f1f556ae-4c99-43e3-97b8-b9bb9b30323a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="lib\Utils">
+      <UniqueIdentifier>{84cf7ffe-f474-4b80-88b9-d23e30b75060}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\lib\Drivers\csRCC.cpp">
+      <Filter>lib\Drivers</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\lib\Drivers\csUsart.cpp">
+      <Filter>lib\Drivers</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\lib\Drivers\csUsartIt.cpp">
+      <Filter>lib\Drivers</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\lib\Utils\ISRHandler.cpp">
+      <Filter>lib\Utils</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\lib\RegFields\RegFields.cpp">
+      <Filter>lib\RegFields</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\lib\Samples\Usart_IRQ.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\..\lib\Drivers\csEXTI.hpp">
+      <Filter>lib\Drivers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\lib\Drivers\csGPIO.hpp">
+      <Filter>lib\Drivers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\lib\Drivers\csRCC.hpp">
+      <Filter>lib\Drivers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\lib\Drivers\csUsart.hpp">
+      <Filter>lib\Drivers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\lib\Drivers\csUsartIt.hpp">
+      <Filter>lib\Drivers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\lib\Cortex-M0\CortexM0.h">
+      <Filter>lib\Cortex-M0</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\lib\Cortex-M0\NVIC.hpp">
+      <Filter>lib\Cortex-M0</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\lib\Cortex-M0\SCB.hpp">
+      <Filter>lib\Cortex-M0</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\lib\Cortex-M0\Systick.hpp">
+      <Filter>lib\Cortex-M0</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\lib\MCU\F0_MemMap.h">
+      <Filter>lib\MCU</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\lib\MCU\F0_Resources.hpp">
+      <Filter>lib\MCU</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\lib\Utils\csFifo.h">
+      <Filter>lib\Utils</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\lib\Utils\SysTimer.hpp">
+      <Filter>lib\Utils</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\lib\SFR\rgEXTI.hpp">
+      <Filter>lib\SFR</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\lib\SFR\rgFlash.hpp">
+      <Filter>lib\SFR</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\lib\SFR\rgGPIO.hpp">
+      <Filter>lib\SFR</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\lib\SFR\rgRcc.hpp">
+      <Filter>lib\SFR</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\lib\SFR\rgUsart.hpp">
+      <Filter>lib\SFR</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\lib\RegFields\RegFields.hpp">
+      <Filter>lib\RegFields</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\lib\RegFields\SFReg.hpp">
+      <Filter>lib\RegFields</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\lib\Utils\ISRtable.hpp">
+      <Filter>lib\Utils</Filter>
+    </ClInclude>
+  </ItemGroup>
+</Project>
