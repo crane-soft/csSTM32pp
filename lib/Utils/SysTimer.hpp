@@ -2,6 +2,7 @@
 #include <stdint.h>
 #include "Cortex-M0/Systick.hpp"
 #include "Utils/ISRtable.hpp"
+#define __WFI()                             __asm volatile ("wfi")
 
 namespace csSTMlib {
 	class csSysTimer : private csIRQVector
@@ -35,8 +36,9 @@ namespace csSTMlib {
 		void Delay(uint32_t CntValue)
 		{
 			uint32_t DelTime = mTickCounter + CntValue;
-			while (mTickCounter < DelTime)
-				continue;
+			while (mTickCounter < DelTime) {
+                __WFI();
+			}
 		}
 		void StartTimer(uint32_t &Timer, uint32_t Timeout)
 		{

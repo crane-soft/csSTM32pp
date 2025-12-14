@@ -46,15 +46,19 @@ int main(void) {
 	Application_Init();
 
 	Ini_Usart();
+	LED3.Init();
+	Button.Init();
+	LED3.SetPin();
+
 	Usart2.TransmitStr("Hello World");
 
 	/* Loop forever */
 	LED3 = Button();
 	for (;;) {
 		SysTimer.Delay(500);
-		LED3 = 1;
+		LED3.SetPin();
 		SysTimer.Delay(500);
-		LED3 = 0;
+		LED3.ResetPin();
 
 	}
 }
