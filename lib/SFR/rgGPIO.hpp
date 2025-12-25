@@ -19,9 +19,9 @@ namespace csSFRegs {
 			volatile uint32_t PUPDR;        // GPIO port pull-up/pull-down register,        Address offset: 0x0C
 			volatile uint32_t IDR;          // GPIO port input data register,               Address offset: 0x10
 			volatile uint32_t ODR;          // GPIO port output data register,              Address offset: 0x14
-			volatile uint32_t BSRR;         // GPIO port bit set/reset register,			  Address offset: 0x1A 
+			volatile uint32_t BSRR;         // GPIO port bit set/reset register,			Address offset: 0x18 
 			volatile uint32_t LCKR;         // GPIO port configuration lock register,       Address offset: 0x1C
-			volatile uint32_t AFR[2];       // GPIO alternate function low register,		  Address offset: 0x20-0x24 
+			volatile uint32_t AFR[2];       // GPIO alternate function low register,		Address offset: 0x20-0x24 
 			volatile uint32_t BRR;          // GPIO bit reset register,                     Address offset: 0x28
 		};
 

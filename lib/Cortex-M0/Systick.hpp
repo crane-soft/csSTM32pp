@@ -29,9 +29,9 @@ namespace csSTMlib {
 		class CTRL_REG : public SFRegT<CTRL_Addr> {
 		public:
 			RO_BIT(COUNTFLAG, 16)	//  Returns 1 if timer counted to 0 since the last read of this register 
-			SFR_BIT(CLKSOURCE, 2)	// Selects the SysTick timer clock source : 0 = external, 1 = processor clock	
-			SFR_BIT(TICKINT, 1)		// Enables SysTick exception request: 
-			SFR_BIT(ENABLE, 0)		// Enables the counter 
+			RW_BIT(CLKSOURCE, 2)	// Selects the SysTick timer clock source : 0 = external, 1 = processor clock	
+			RW_BIT(TICKINT, 1)		// Enables SysTick exception request: 
+			RW_BIT(ENABLE, 0)		// Enables the counter 
 		};
 
 		class  CALIB_REG : public SFRegT<CALIB_Addr> {

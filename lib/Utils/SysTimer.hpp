@@ -2,7 +2,7 @@
 #include <stdint.h>
 #include "Cortex-M0/Systick.hpp"
 #include "Utils/ISRtable.hpp"
-#define __WFI()                             __asm volatile ("wfi")
+#define __WFI()    continue; //                         __asm volatile ("wfi")
 
 namespace csSTMlib {
 	class csSysTimer : private csIRQVector

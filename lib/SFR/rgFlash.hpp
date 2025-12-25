@@ -25,8 +25,8 @@ namespace csSFRegs {
 		class ACR_REG : public SFRegT<ACR_Addr> {
 		public:
 			RO_BIT(PRFTBS,5)		// Prefetch buffer status
-			SFR_BIT(PRFTBE,4)		// Prefetch buffer enable
-			SFR_FIELD(LATENCY,0,3)	// Wait states
+			RW_BIT(PRFTBE,4)		// Prefetch buffer enable
+			RW_FIELD(LATENCY,0,3)	// Wait states
 		};
 
 		static constexpr ACR_REG ACR = ACR_REG();	// Flash access control register
@@ -37,17 +37,17 @@ namespace csSFRegs {
 			Max = 1
 		};
 
-		void MaxLatency() const
+		static void MaxLatency()
 		{
 			Latency(enWaitStates::Max);
 		}
 
-		void Latency(enWaitStates waitStates) const
+		static void Latency(enWaitStates waitStates)
 		{
 			ACR.setLATENCY ((int)waitStates);
 		}
 
-		void AdaptLatenacy(uint32_t SystemCoreClock) const
+		static void AdaptLatenacy(uint32_t SystemCoreClock)
 		{
 			if (SystemCoreClock < ZeroWaits_Frequency) {
 				Latency(enWaitStates::Zero);
@@ -56,7 +56,7 @@ namespace csSFRegs {
 			}
 		}
 
-		void PrefetchEnable(bool enable) const
+		static void PrefetchEnable(bool enable)
 		{
 			if (enable)
 				ACR.setPRFTBE(1);

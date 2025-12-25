@@ -23,7 +23,7 @@ namespace csSTMlib {
         Usart.CR1.setRE(1);
 
         Usart.CR2.Reset();
-        Usart.CR2.setSTOP((int)enStopBits::Stop_1);
+        Usart.CR2.setSTOP((int)StopBits::Stop_1);
         Usart.CR3.Reset();
         if (SetBaudrate(Baudrate) == false)
             return false;
@@ -32,20 +32,20 @@ namespace csSTMlib {
         return true;
     }
 
-    bool csUsart:: SetBaudrate(uint32_t Baudrate, enOversampleMode OversMode) 
+    bool csUsart:: SetBaudrate(uint32_t Baudrate, OversampleMode OversMode) 
     {
         uint32_t ClockSource = mRcc.UsartClock(mUsartNo);
         if (ClockSource == 0)
             return false;
 
-        if (OversMode == enOversampleMode::OversAuto) {
+        if (OversMode == OversampleMode::OversAuto) {
             uint32_t divisor = ClockSource / Baudrate;
             if (divisor < BRR_16B_MinValue) {
-                OversMode = enOversampleMode::Overs8Bit;
+                OversMode = OversampleMode::Overs8Bit;
             }
         }
 
-        if (OversMode == enOversampleMode::Overs8Bit) {
+        if (OversMode == OversampleMode::Overs8Bit) {
             ClockSource *= 2;
         }
         uint32_t BRR_value;
@@ -58,10 +58,10 @@ namespace csSTMlib {
         mBaudrate = Baudrate;
         mClockSource = ClockSource;
 
-        if (OversMode == enOversampleMode::Overs8Bit) {
+        if (OversMode == OversampleMode::Overs8Bit) {
             BRR_value = (BRR_value & 0xFFF0) | ((BRR_value & 0x0F) >> 1);
         }
-        Usart.CR1.setOVER8 (OversMode == enOversampleMode::Overs8Bit);
+        Usart.CR1.setOVER8 (OversMode == OversampleMode::Overs8Bit);
         Usart.BRR.Set (BRR_value);
         return true;
     }

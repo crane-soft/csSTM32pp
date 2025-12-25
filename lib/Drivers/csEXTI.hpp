@@ -18,16 +18,14 @@ namespace csSTMlib {
 	public:
 		csEXTI(const GPIONo PortNo, const uint16_t PinNo) :
 			csGPIO_Input(PortNo, PinNo),
-			EventNo(PinNo),
-			ExtiRegs()
+			EventNo(PinNo)
 		{
 			IrqNo = EXTI_IrqNo(PinNo);
 		}
 
 		csEXTI(const GPIONo PortNo, const uint16_t PinNo, csISRTable& isrTable) :
 			csGPIO_Input(PortNo, PinNo),
-			EventNo(PinNo),
-			ExtiRegs()
+			EventNo(PinNo)
 		{
 			IrqNo = EXTI_IrqNo(PinNo);
 			isrTable.SetEXTIvector(IrqNo,this);
@@ -39,35 +37,35 @@ namespace csSTMlib {
 
 		void SetRisingTrigger(bool Enable) const {
 			if (Enable) {
-				ExtiRegs.setRTSR(EventNo);
+				rgEXTI::setRTSR(EventNo);
 			} else {
-				ExtiRegs.clrRTSR(EventNo);
+				rgEXTI::clrRTSR(EventNo);
 			}
 		}
 
 		void SetFallingTrigger(bool Enable) const {
 			if (Enable) {
-				ExtiRegs.setFTSR(EventNo);
+				rgEXTI::setFTSR(EventNo);
 			} else {
-				ExtiRegs.clrFTSR(EventNo);
+				rgEXTI::clrFTSR(EventNo);
 			}
 		}
 
 		bool Event() const {
-			return ExtiRegs.PR(EventNo);
+			return rgEXTI::PR(EventNo);
 		}
 
 		void clrEvent() const {
-			ExtiRegs.clrPR(EventNo);
+			rgEXTI::clrPR(EventNo);
 		}
 		void Enable(enIrqPriority IrqPriority) const {
-			ExtiRegs.setIMR(EventNo);
+			rgEXTI::setIMR(EventNo);
 			NVIC::EnableIRQ(IrqNo, IrqPriority);
 		}
 
 		void Disable() const {
-			ExtiRegs.clrIMR(EventNo);
-			ExtiRegs.clrEMR(EventNo);
+			rgEXTI::clrIMR(EventNo);
+			rgEXTI::clrEMR(EventNo);
 			NVIC::DisableIRQ(IrqNo);
 		}
 
@@ -76,12 +74,11 @@ namespace csSTMlib {
 		}
 		void setCallback(EventCallback_t callBack) {
 			EventCallback = callBack;
-			//Init();
 		}
 
 
 		void RaisEvent() const {
-			ExtiRegs.setSWIER(EventNo);
+			rgEXTI::setSWIER(EventNo);
 		} 
 
 	protected:
@@ -103,7 +100,6 @@ namespace csSTMlib {
 
 		uint16_t EventNo;
 		enIrqNo IrqNo;
-		const rgEXTI ExtiRegs;
 		EventCallback_t EventCallback;
 	};
 }

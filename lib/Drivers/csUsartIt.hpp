@@ -11,7 +11,7 @@ namespace csSTMlib {
     class csUsartIt : public csUsart, protected csIRQVector {
     public:
         csUsartIt(const USART::enNo UsartNo, const rgUSART& usart) :
-            csUsart(UsartNo, usart)
+            csUsart(UsartNo /*, usart */)
         { }
 
         void SetRxFifo(UsartFifo* fifo);
@@ -32,9 +32,9 @@ namespace csSTMlib {
     };
 
     template<const USART::enNo UsartNo>
-    class csUsartItt : public csUsartIt  {
+    class csUsartItn : public csUsartIt  {
     public:
-        csUsartItt(csISRTable& isrTable) :
+        csUsartItn(csISRTable& isrTable) :
             csUsartIt(UsartNo, UsartRegs)
         {
             isrTable.USART_IRQ_Vector[(int)UsartNo] = this;

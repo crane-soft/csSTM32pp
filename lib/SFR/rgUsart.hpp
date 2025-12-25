@@ -14,19 +14,19 @@ namespace csSFRegs {
 			MAX_USART = 3
 		};
 
-		enum class enWorldLength {
+		enum class WorldLength {
 			n8Bits = 0,
 			n9Bits = 1,
 			n7Bits = 2,
 		};
 
-		enum class enOversampleMode {
+		enum class OversampleMode {
 			OversAuto = -1,
 			Overs16Bit = 0,
 			Overs8Bit = 1
 		};
 
-		enum class enStopBits {
+		enum class StopBits {
 			Stop_1,		//  1 stop bit
 			Stop_0p5,	// 0.5 stop bit
 			Stop_2,		// 2 stop bits
@@ -39,7 +39,7 @@ namespace csSFRegs {
 
 	};
 
-	class rgUSART : public USART {
+	class rgUSART {
 	private:
 		static constexpr uintptr_t USART_BaseAddr[] = {
 			USART1_BASE,
@@ -75,29 +75,29 @@ namespace csSFRegs {
 				SFReg(RegAddr)
 			{}
 
-			SFR_BIT(M1, 28)
-			SFR_BIT(EOBIE, 27) 		// End of Block interrupt enable
-			SFR_BIT(RTOIE, 26) 		// Receiver timeout interrupt enable
-			SFR_FIELD(DEAT, 21, 5)	// Driver Enable assertion time
-			SFR_FIELD(DEDT, 16, 5)  // Driver Enable de-assertion time
-			SFR_BIT(OVER8, 15)      // Oversampling mode
-			SFR_BIT(CMIE, 14)       // Character match interrupt enable
-			SFR_BIT(MME, 13)        // Mute mode enable
-			SFR_BIT(M0, 12)
-			SFR_BIT(WAKE, 11)       // Receiver wake-up method
-			SFR_BIT(PCE, 10)        // Parity control enable
-			SFR_BIT(PS, 9)          // Parity selection
-			SFR_BIT(PEIE, 8)        // PE interrupt enable
-			SFR_BIT(TXEIE, 7)       // Tx interrupt enable
-			SFR_BIT(TCIE, 6)        // Transmission complete interrupt enable
-			SFR_BIT(RXNEIE, 5)      // RXNE interrupt enable
-			SFR_BIT(IDLEIE, 4)      // IDLE interrupt enable
-			SFR_BIT(TE, 3)          // Transmitter enable
-			SFR_BIT(RE, 2)          // Receiver enable
-			SFR_BIT(UESM, 1)		// USART enable in Stop mode 
-			SFR_BIT(UE,0)
+			RW_BIT(M1, 28)
+			RW_BIT(EOBIE, 27) 		// End of Block interrupt enable
+			RW_BIT(RTOIE, 26) 		// Receiver timeout interrupt enable
+			RW_FIELD(DEAT, 21, 5)	// Driver Enable assertion time
+			RW_FIELD(DEDT, 16, 5)  // Driver Enable de-assertion time
+			RW_BIT(OVER8, 15)      // Oversampling mode
+			RW_BIT(CMIE, 14)       // Character match interrupt enable
+			RW_BIT(MME, 13)        // Mute mode enable
+			RW_BIT(M0, 12)
+			RW_BIT(WAKE, 11)       // Receiver wake-up method
+			RW_BIT(PCE, 10)        // Parity control enable
+			RW_BIT(PS, 9)          // Parity selection
+			RW_BIT(PEIE, 8)        // PE interrupt enable
+			RW_BIT(TXEIE, 7)       // Tx interrupt enable
+			RW_BIT(TCIE, 6)        // Transmission complete interrupt enable
+			RW_BIT(RXNEIE, 5)      // RXNE interrupt enable
+			RW_BIT(IDLEIE, 4)      // IDLE interrupt enable
+			RW_BIT(TE, 3)          // Transmitter enable
+			RW_BIT(RE, 2)          // Receiver enable
+			RW_BIT(UESM, 1)		// USART enable in Stop mode 
+			RW_BIT(UE,0)
 		
-			void WorldLength(USART::enWorldLength wlength) const {
+			void WorldLength(USART::WorldLength wlength) const {
 				uint8_t lenField = (uint8_t)wlength;
 				setM0 ( lenField & 0x01);
 				setM1 ((lenField & 0x02) >> 1);
@@ -110,24 +110,24 @@ namespace csSFRegs {
 				SFReg(RegAddr) {
 			}
 
-			SFR_FIELD(ADD, 24, 8)   // Address of the USART node 
-			SFR_BIT(RTOEN, 23)		// Receiver timeout enable
-			SFR_FIELD(ABRMOD, 21, 2)// Auto baud rate mode
-			SFR_BIT(ABREN, 20)      // Auto baud rate enable
-			SFR_BIT(MSBFIRST, 19)   // Most significant bit first
-			SFR_BIT(DATAINV, 18)    // Binary data inversion
-			SFR_BIT(TXINV, 17)      // TX pin active level inversion
-			SFR_BIT(RXINV, 16)      // RX pin active level inversion
-			SFR_BIT(SWAP, 15)       // Swap TX/RX pins
-			SFR_BIT(LINEN, 14)      // LIN mode enable
-			SFR_FIELD(STOP, 12, 2)  // STOP bits
-			SFR_BIT(CLKEN, 11)		// Clock enable
-			SFR_BIT(CPOL, 10)       // Clock polarity
-			SFR_BIT(CPHA, 9)        // Clock phase
-			SFR_BIT(LBCL, 8)        // Last bit clock pulse
-			SFR_BIT(LBDIE, 6)       // LIN break detection interrupt enable
-			SFR_BIT(LBDL, 5)        // LIN break detection length
-			SFR_BIT(ADDM7, 4)       // 7-bit Address Detection/4-bit Address Detection
+			RW_FIELD(ADD, 24, 8)   // Address of the USART node 
+			RW_BIT(RTOEN, 23)		// Receiver timeout enable
+			RW_FIELD(ABRMOD, 21, 2)// Auto baud rate mode
+			RW_BIT(ABREN, 20)      // Auto baud rate enable
+			RW_BIT(MSBFIRST, 19)   // Most significant bit first
+			RW_BIT(DATAINV, 18)    // Binary data inversion
+			RW_BIT(TXINV, 17)      // TX pin active level inversion
+			RW_BIT(RXINV, 16)      // RX pin active level inversion
+			RW_BIT(SWAP, 15)       // Swap TX/RX pins
+			RW_BIT(LINEN, 14)      // LIN mode enable
+			RW_FIELD(STOP, 12, 2)  // STOP bits
+			RW_BIT(CLKEN, 11)		// Clock enable
+			RW_BIT(CPOL, 10)       // Clock polarity
+			RW_BIT(CPHA, 9)        // Clock phase
+			RW_BIT(LBCL, 8)        // Last bit clock pulse
+			RW_BIT(LBDIE, 6)       // LIN break detection interrupt enable
+			RW_BIT(LBDL, 5)        // LIN break detection length
+			RW_BIT(ADDM7, 4)       // 7-bit Address Detection/4-bit Address Detection
 		};
 
 		class CR3_REG : public SFReg {
@@ -136,25 +136,25 @@ namespace csSFRegs {
 				SFReg(RegAddr) {
 			}
 
-			SFR_BIT(WUFIE, 22)		// Wake-up from Stop mode interrupt enable
-			SFR_FIELD(WUS, 20, 2)    // Wake-up from Stop mode interrupt flag selection
-			SFR_FIELD(SCARCNT, 17, 3) // Smartcard auto-retry count
-			SFR_BIT(DEP, 15)        // Driver enable polarity selection
-			SFR_BIT(DEM, 14)        // Driver enable mode 
-			SFR_BIT(DDRE, 13)       // DMA Disable on Reception Error
-			SFR_BIT(OVRDIS, 12)     // Overrun Disable
-			SFR_BIT(ONEBIT, 11)     // One sample bit method enable
-			SFR_BIT(CTSIE, 10)      // CTS interrupt enable
-			SFR_BIT(CTSE, 9)        // CTS enable
-			SFR_BIT(RTSE, 8)        // RTS enable
-			SFR_BIT(DMAT, 7)        // DMA enable transmitter
-			SFR_BIT(DMAR, 6)        // DMA enable receiver
-			SFR_BIT(SCEN, 5)        // Smartcard mode enable
-			SFR_BIT(NACK, 4)        // Smartcard NACK enable
-			SFR_BIT(HDSEL, 3)		// Half-duplex selection
-			SFR_BIT(IRLP, 2)        // IrDA low-power
-			SFR_BIT(IREN, 1)        // IrDA mode enable
-			SFR_BIT(EIE, 0)         // Error interrupt enable
+			RW_BIT(WUFIE, 22)		// Wake-up from Stop mode interrupt enable
+			RW_FIELD(WUS, 20, 2)    // Wake-up from Stop mode interrupt flag selection
+			RW_FIELD(SCARCNT, 17, 3) // Smartcard auto-retry count
+			RW_BIT(DEP, 15)        // Driver enable polarity selection
+			RW_BIT(DEM, 14)        // Driver enable mode 
+			RW_BIT(DDRE, 13)       // DMA Disable on Reception Error
+			RW_BIT(OVRDIS, 12)     // Overrun Disable
+			RW_BIT(ONEBIT, 11)     // One sample bit method enable
+			RW_BIT(CTSIE, 10)      // CTS interrupt enable
+			RW_BIT(CTSE, 9)        // CTS enable
+			RW_BIT(RTSE, 8)        // RTS enable
+			RW_BIT(DMAT, 7)        // DMA enable transmitter
+			RW_BIT(DMAR, 6)        // DMA enable receiver
+			RW_BIT(SCEN, 5)        // Smartcard mode enable
+			RW_BIT(NACK, 4)        // Smartcard NACK enable
+			RW_BIT(HDSEL, 3)		// Half-duplex selection
+			RW_BIT(IRLP, 2)        // IrDA low-power
+			RW_BIT(IREN, 1)        // IrDA mode enable
+			RW_BIT(EIE, 0)         // Error interrupt enable
 		};
 
 		class BRR_REG : public SFReg {
@@ -170,8 +170,8 @@ namespace csSFRegs {
 				SFReg(RegAddr) {
 			}
 
-			SFR_FIELD(GT, 8, 8)    // Guard time value
-			SFR_FIELD(PSC, 0, 8)   // Prescaler value
+			RW_FIELD(GT, 8, 8)    // Guard time value
+			RW_FIELD(PSC, 0, 8)   // Prescaler value
 		};
 
 		class RTOR_REG : public SFReg {
@@ -179,8 +179,8 @@ namespace csSFRegs {
 			constexpr RTOR_REG(uintptr_t RegAddr) :
 				SFReg(RegAddr) {
 			}
-			SFR_FIELD(BLEN, 24, 8) //  Block Length
-			SFR_FIELD(RTO, 0, 24)
+			RW_FIELD(BLEN, 24, 8) //  Block Length
+			RW_FIELD(RTO, 0, 24)
 		};
 
 		class RQR_REG : public SFReg {
@@ -234,18 +234,18 @@ namespace csSFRegs {
 			constexpr ICR_REG(uintptr_t RegAddr) :
 				SFReg(RegAddr) {
 			}
-			SFR_BIT(WUCF, 20)   // Wake-up from Stop mode clear flag  
-			SFR_BIT(CMCF, 17)   // Character match clear flag
-			SFR_BIT(EOBCF, 12)  // End of block clear flag
-			SFR_BIT(RTOCF, 11)	// Receiver timeout clear flag
-			SFR_BIT(CTSCF, 9)   // CTS clear flag
-			SFR_BIT(LBDCF, 8)   // LIN break detection clear flag
-			SFR_BIT(TCCF, 6)    // Transmission complete clear flag
-			SFR_BIT(IDLECF, 4)  // Idle line detected clear flag
-			SFR_BIT(ORECF, 3)   // Overrun error clear flag
-			SFR_BIT(NCF, 2)     // Noise detected clear flag
-			SFR_BIT(FECF, 1)    // Framing error clear flag
-			SFR_BIT(xPECF, 0)   // Parity error clear flag
+			RW_BIT(WUCF, 20)   // Wake-up from Stop mode clear flag  
+			RW_BIT(CMCF, 17)   // Character match clear flag
+			RW_BIT(EOBCF, 12)  // End of block clear flag
+			RW_BIT(RTOCF, 11)	// Receiver timeout clear flag
+			RW_BIT(CTSCF, 9)   // CTS clear flag
+			RW_BIT(LBDCF, 8)   // LIN break detection clear flag
+			RW_BIT(TCCF, 6)    // Transmission complete clear flag
+			RW_BIT(IDLECF, 4)  // Idle line detected clear flag
+			RW_BIT(ORECF, 3)   // Overrun error clear flag
+			RW_BIT(NCF, 2)     // Noise detected clear flag
+			RW_BIT(FECF, 1)    // Framing error clear flag
+			RW_BIT(xPECF, 0)   // Parity error clear flag
 
 			void ClearAllErrorFlags() const {
 				setMask (AllErrorBits);

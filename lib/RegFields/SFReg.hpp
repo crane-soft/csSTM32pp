@@ -11,7 +11,7 @@ namespace csSFRegs {
 #define WO_BIT(NAME,BIT) \
 			void set ## NAME(uint16_t Value) const { setBit(BIT, Value); } \
 
-#define SFR_BIT(NAME,BIT) \
+#define RW_BIT(NAME,BIT) \
 			void set ## NAME(uint16_t Value) const { setBit(BIT, Value); } \
 			uint32_t NAME() const { return getBit(BIT); }
 
@@ -23,7 +23,7 @@ namespace csSFRegs {
 #define RO_FIELD(NAME,BIT,WIDTH) \
 			uint32_t NAME() const { return getField(BIT,WIDTH); }
 
-#define SFR_FIELD(NAME,BIT,WIDTH) \
+#define RW_FIELD(NAME,BIT,WIDTH) \
 			void set ## NAME(uint32_t Value) const { setField(BIT,WIDTH, Value); } \
 			uint32_t NAME() const { return getField(BIT,WIDTH); }
 

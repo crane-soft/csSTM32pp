@@ -70,6 +70,32 @@ namespace MCU {
 		USART1_RX_PB7	= AF_PORT_PIN(0, GPIONo::PB, 7),
 	};
 
+	enum class Usart1_TxPorts {
+		TX_PA9 = (int)AlFuncPort::USART1_TX_PA9,
+		TX_PB6 = (int)AlFuncPort::USART1_TX_PB6
+	};
+
+	enum class Usart1_RxPorts {
+		RX_PA10 = (int)AlFuncPort::USART1_RX_PA10,
+		RX_PB7 = (int)AlFuncPort::USART1_RX_PB7
+	};
+
+	enum class Usart2_TxPorts {
+		TX_PA14 = (int)AlFuncPort::USART2_TX_PA14,
+		TX_PA2 = (int)AlFuncPort::USART2_TX_PA2,
+	};
+
+	enum class Usart2_RxPorts {
+		RX_PA3 = (int)AlFuncPort::USART2_RX_PA3,
+		RX_PA15 = (int)AlFuncPort::USART2_RX_PA15,
+	};
+
+	enum class Usart2_CtrlPorts {
+		CTS_PA0 = (int)AlFuncPort::USART2_CTS_PA0,
+		RTS_PA1 = (int)AlFuncPort::USART2_RTS_PA1,
+		CK_PA4 = (int)AlFuncPort::USART2_CK_PA4,
+	};
+
 	enum class enIrqPriority {
 		Level_0 = 0,	// Highest
 		Level_1,		// Middle-High
