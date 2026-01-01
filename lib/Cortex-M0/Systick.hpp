@@ -70,6 +70,7 @@ namespace csSTMlib {
 		{
 			SYST_CSR.setTICKINT(1);
 		}
+
 		uint32_t CounterValue()
 		{
 			return mSyst->VAL;

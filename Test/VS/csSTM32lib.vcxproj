@@ -88,7 +88,8 @@
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>WIN32;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
-      <AdditionalIncludeDirectories>..\..\lib;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>..\..\lib;CMSIS;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <LanguageStandard>stdcpp20</LanguageStandard>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -140,14 +141,23 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="..\..\examples\I2Csniffer\I2Csniffer.cpp" />
+    <ClCompile Include="..\..\examples\I2Csniffer\main.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="..\..\examples\Usart_IRQ\main.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">false</ExcludedFromBuild>
+    </ClCompile>
     <ClCompile Include="..\..\lib\Drivers\csRCC.cpp" />
     <ClCompile Include="..\..\lib\Drivers\csUsart.cpp" />
-    <ClCompile Include="..\..\lib\Drivers\csUsartIt.cpp" />
+    <ClCompile Include="..\..\lib\Drivers\csUsartIt.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">false</ExcludedFromBuild>
+    </ClCompile>
     <ClCompile Include="..\..\lib\RegFields\RegFields.cpp" />
-    <ClCompile Include="..\..\lib\Samples\Usart_IRQ.cpp" />
     <ClCompile Include="..\..\lib\Utils\ISRHandler.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="..\..\examples\I2Csniffer\I2Csniffer.hpp" />
     <ClInclude Include="..\..\lib\Cortex-M0\CortexM0.h" />
     <ClInclude Include="..\..\lib\Cortex-M0\NVIC.hpp" />
     <ClInclude Include="..\..\lib\Cortex-M0\SCB.hpp" />
@@ -156,7 +166,9 @@
     <ClInclude Include="..\..\lib\Drivers\csGPIO.hpp" />
     <ClInclude Include="..\..\lib\Drivers\csRCC.hpp" />
     <ClInclude Include="..\..\lib\Drivers\csUsart.hpp" />
-    <ClInclude Include="..\..\lib\Drivers\csUsartIt.hpp" />
+    <ClInclude Include="..\..\lib\Drivers\csUsartIt.hpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">false</ExcludedFromBuild>
+    </ClInclude>
     <ClInclude Include="..\..\lib\MCU\F0_MemMap.h" />
     <ClInclude Include="..\..\lib\MCU\F0_Resources.hpp" />
     <ClInclude Include="..\..\lib\RegFields\RegFields.hpp" />
@@ -169,6 +181,7 @@
     <ClInclude Include="..\..\lib\Utils\csFifo.h" />
     <ClInclude Include="..\..\lib\Utils\ISRtable.hpp" />
     <ClInclude Include="..\..\lib\Utils\SysTimer.hpp" />
+    <ClInclude Include="CMSIS\cmsis.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

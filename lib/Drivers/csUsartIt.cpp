@@ -2,49 +2,82 @@
 
 namespace csSTMlib {
 
-    void csUsartIt::SetRxFifo(UsartFifo* fifo) {
-        RxFifo = fifo;
-        Usart.CR1.setRXNEIE(1);
-    }
-
-    void csUsartIt::Transmit(const uint8_t* data, int length) {
-        TxDataPtr = data;
-        TxDataLength = length;
-        Usart.CR1.setTXEIE(1);
-    }
-
-    void csUsartIt::EnableIRQ(enIrqPriority priority) {
-        switch (mUsartNo) {
+    csUsartIt::csUsartIt(const USART::enNo UsartNo, const rgUSART& usart, UsartFifo& rxFifo, UsartFifo& txFifo) :
+        csUsart(UsartNo, usart),
+        RxFifo(rxFifo),
+        TxFifo(txFifo) 
+    {
+        switch (UsartNo) {
         case USART::enNo::USART1:
-            NVIC::EnableIRQ(enIrqNo::USART1_IRQn, priority);
+            UartIrqNo = enIrqNo::USART1_IRQn;
             break;
 
         case USART::enNo::USART2:
-            NVIC::EnableIRQ(enIrqNo::USART2_IRQn, priority);
+            UartIrqNo = enIrqNo::USART2_IRQn;
             break;
         default:
-        	break;
+            UartIrqNo = enIrqNo::USARTx_IRQn;
+            break;
         }
     }
 
-#define __WFI() continue
-
-
-    int csUsartIt::BytesToRead() {
-        if (RxFifo != 0) {
-            return RxFifo->Available();
-        }
-        return DataReceived();
+    void csUsartIt::EnableIRQ(enIrqPriority priority) {
+        Usart.CR1.setRXNEIE(1);
+        NVIC::EnableIRQ(UartIrqNo, priority);
     }
 
-    uint16_t csUsartIt::ReadByte() {
-        if (RxFifo != 0) {
-            while (RxFifo->Available() == 0) {
-                __WFI();
-            }
-            return RxFifo->Get();
+    void csUsartIt::ConnctTimer(csSysTimer &Timer)
+    {
+        Timer.AddTask(this);
+    }
+
+    void csUsartIt::set_atomic_TXEIE() 
+    {
+        int IRQenabled = NVIC::ReadDisableIRQ(UartIrqNo);
+        Usart.CR1.setTXEIE(1); 
+        if (IRQenabled)
+            NVIC::EnableIRQ(UartIrqNo);
+    }
+
+    bool csUsartIt::DataReceived() const {
+        return RxFifo.Available() > 0;
+    }
+    bool csUsartIt::TransmitReady() const {
+        return TxFifo.FreeLeft() > 0;
+    }
+
+    int csUsartIt::BytesToRead() const {
+        return RxFifo.Available();
+    }
+
+    uint16_t csUsartIt::ReadChar() {
+        while (RxFifo.Available() == 0) {
+            __WFI();
         }
-        return GetData();
+        return RxFifo.Get();
+    }
+    
+    void csUsartIt::WriteChar(uint16_t ch) {
+        while (RxFifo.FreeLeft() == 0) {
+            __WFI();
+        }
+        TxFifo.Put((uint8_t)ch);
+        set_atomic_TXEIE();
+    }
+
+    int csUsartIt::Write(uint8_t* data, int length) {
+        int TxBuffLeft = TxFifo.FreeLeft();
+
+        if (TxBuffLeft < length) {
+            length = TxBuffLeft;
+        }
+        int count = length;
+        while (count > 0) {
+            TxFifo.Put(*data++);
+            --count;
+        }
+        set_atomic_TXEIE();
+        return length;
     }
 
     void csUsartIt::ISRHandler() {
@@ -67,9 +100,8 @@ namespace csSTMlib {
     }
 
     bool csUsartIt::TxHandler(uint16_t& txData) {
-        if (TxDataLength > 0) {
-            txData = *TxDataPtr++;
-            --TxDataLength;
+        if (TxFifo.Available()) {
+            txData = TxFifo.Get();
             return true;
         } else {
             return false;
@@ -77,10 +109,8 @@ namespace csSTMlib {
     }
 
     void csUsartIt::RxHandler(uint16_t rxData) {
-        if (RxFifo != 0) {
-            if (RxFifo->FreeLeft() > 0) {
-                RxFifo->Put((uint8_t)rxData);
-            }
-        }
+        if (RxFifo.FreeLeft() > 0) {
+            RxFifo.Put((uint8_t)rxData);
+        } // TODO else overflow
     }
 }

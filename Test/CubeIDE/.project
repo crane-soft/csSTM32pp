@@ -31,7 +31,17 @@
 	</natures>
 	<linkedResources>
 		<link>
+			<name>examples</name>
+			<type>2</type>
+			<locationURI>virtual:/virtual</locationURI>
+		</link>
+		<link>
 			<name>lib</name>
+			<type>2</type>
+			<locationURI>virtual:/virtual</locationURI>
+		</link>
+		<link>
+			<name>examples/Uasrt_IRQ</name>
 			<type>2</type>
 			<locationURI>virtual:/virtual</locationURI>
 		</link>
@@ -61,14 +71,14 @@
 			<locationURI>virtual:/virtual</locationURI>
 		</link>
 		<link>
-			<name>lib/Samples</name>
+			<name>lib/Utils</name>
 			<type>2</type>
 			<locationURI>virtual:/virtual</locationURI>
 		</link>
 		<link>
-			<name>lib/Utils</name>
-			<type>2</type>
-			<locationURI>virtual:/virtual</locationURI>
+			<name>examples/Uasrt_IRQ/main.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/examples/Usart_IRQ/main.cpp</locationURI>
 		</link>
 		<link>
 			<name>lib/Cortex-M0/CortexM0.h</name>
@@ -179,11 +189,6 @@
 			<name>lib/SFR/rgUsart.hpp</name>
 			<type>1</type>
 			<locationURI>PARENT-2-PROJECT_LOC/lib/SFR/rgUsart.hpp</locationURI>
-		</link>
-		<link>
-			<name>lib/Samples/Usart_IRQ.cpp</name>
-			<type>1</type>
-			<locationURI>PARENT-2-PROJECT_LOC/lib/Samples/Usart_IRQ.cpp</locationURI>
 		</link>
 		<link>
 			<name>lib/Utils/ISRHandler.cpp</name>

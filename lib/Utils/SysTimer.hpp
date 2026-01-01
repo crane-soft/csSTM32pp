@@ -2,9 +2,32 @@
 #include <stdint.h>
 #include "Cortex-M0/Systick.hpp"
 #include "Utils/ISRtable.hpp"
-#define __WFI()    continue; //                         __asm volatile ("wfi")
 
 namespace csSTMlib {
+	class csTimerTask {
+	public:
+		csTimerTask() {
+			next = 0;
+		}
+		void AddTask(csTimerTask* Task) {
+			if (next == 0) {
+				next = Task;
+			} else {
+				next->AddTask(Task);
+			}
+		}
+		void ExeTask() {
+			TimerTask();
+			if (next != 0) {
+				next->ExeTask();
+			}
+		}
+	protected:
+		virtual void TimerTask() {}
+	private:
+		csTimerTask* next;
+	};
+
 	class csSysTimer : private csIRQVector
 	{
 	public:
@@ -12,12 +35,21 @@ namespace csSTMlib {
 		{ 
 			isrTable.SysTick = this;
 			mSystemCoreClock =  8000000;
+			TaskList = 0;
 		}
 
 		void Init(uint32_t SystemCoreClock, uint32_t Hertz)
 		{
 			mSystemCoreClock = SystemCoreClock;
 			Init(Hertz);
+		}
+
+		void AddTask(csTimerTask *TimerTask) {
+			if (TaskList == 0) {
+				TaskList = TimerTask;
+			} else {
+				TaskList->AddTask(TimerTask);
+			}
 		}
 
 		void Init(uint32_t Hertz)
@@ -37,7 +69,7 @@ namespace csSTMlib {
 		{
 			uint32_t DelTime = mTickCounter + CntValue;
 			while (mTickCounter < DelTime) {
-                __WFI();
+                continue; //__WFI();
 			}
 		}
 		void StartTimer(uint32_t &Timer, uint32_t Timeout)
@@ -52,19 +84,22 @@ namespace csSTMlib {
 
 		uint32_t Counter()
 		{
-			//mSystick.SYST_CSR.COUNTFLAG.Get();
-			//return mSystick.CounterValue();
-			return 0;
+			mSystick.SYST_CSR.COUNTFLAG();
+			return mSystick.CounterValue();
 		}
 
 	private:
 		void ISRHandler() override
 		{
-			++mTickCounter;
+			mTickCounter +=1;
+			if (TaskList != 0) {
+				TaskList->ExeTask();
+			}
 		}
 
+		csTimerTask *TaskList;
 		uint32_t mSystemCoreClock;
-		uint32_t mTickCounter = 0;
+		volatile uint32_t mTickCounter = 0;
 		SysTick_Ifc mSystick;
 	};
 }

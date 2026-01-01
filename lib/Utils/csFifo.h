@@ -84,7 +84,7 @@ private:
 	FifoTyp_t * Buff;
 };
 
-template <typename FifoTyp_t, int const BuffSize> 
+template <typename FifoTyp_t, const int  BuffSize> 
 class csFifoBuff : public csTypFifo<FifoTyp_t> 
 {
 public:

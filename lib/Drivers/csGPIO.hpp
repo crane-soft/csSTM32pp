@@ -6,8 +6,8 @@ namespace csSTMlib {
 	class csAltFunc {
 	public:
 		static void SetAlternate_Func(uint32_t  AlFuncPort) {
-			const rgGPIO	 UartPort(AlFuncPort & 0xffff);
-			UartPort.SetAltFunc(AlFuncPort >>16, rgGPIO::IO_Speed::HIGH_SPEED);
+			const rgGPIO Port(AlFuncPort & 0xffff);
+			Port.SetAltFunc(AlFuncPort >>16, rgGPIO::IO_Speed::HIGH_SPEED);
 		}
 	};
 

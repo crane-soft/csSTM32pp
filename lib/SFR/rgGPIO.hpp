@@ -55,6 +55,7 @@ namespace csSFRegs {
 			VERY_HIGH_SPEED = 3,
 		};
 
+		// PinMask may have more than one bit (pin) enabled
 		constexpr rgGPIO(const GPIONo PortNo, const uint16_t PinMask) :
 			mPortNo((uint16_t)PortNo),
 			mPinMask (PinMask),

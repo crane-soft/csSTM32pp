@@ -16,9 +16,9 @@ namespace csSFRegs {
 		static constexpr uintptr_t PR_Addr = EXTI_BaseAddr + 0x14;		// Pending register
 
 	#define REG_RW_BIT(REG) \
-		static uint32_t REG(uint16_t Bit) const { return getSFRBit(REG ## _Addr, Bit);} \
-		static void set ## REG(uint16_t Bit) const { setSFRBit(REG ## _Addr, Bit,1); } \
-		static void clr ## REG(uint16_t Bit) const { setSFRBit(REG ## _Addr, Bit,0); } \
+		static uint32_t REG(uint16_t Bit)  { return getSFRBit(REG ## _Addr, Bit);} \
+		static void set ## REG(uint16_t Bit)  { setSFRBit(REG ## _Addr, Bit,1); } \
+		static void clr ## REG(uint16_t Bit)  { setSFRBit(REG ## _Addr, Bit,0); } \
 
 	public:
 		REG_RW_BIT(IMR);	// Interrupt mask register

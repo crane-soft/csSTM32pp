@@ -71,7 +71,6 @@ namespace csSFRegs {
             UNUSED(tmpreg);
         }
 
-
     };
 
     // The constexpr SFReg is used for peripheral moduls with more than one instance (f.e. Usart)

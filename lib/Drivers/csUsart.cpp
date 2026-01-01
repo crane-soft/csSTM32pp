@@ -80,32 +80,46 @@ namespace csSTMlib {
     	return Usart.ISR.RXNE() != 0;
     }
 
-    uint16_t csUsart::GetData() const {
+    bool csUsart::TransmitReady() const {
+        return Usart.ISR.TXE();
+    }
+
+    uint16_t csUsart::ReadChar()  {
         return (uint16_t)Usart.RDR();
     }
 
-    void csUsart::SendData(uint16_t ch) const {
+    void csUsart::WriteChar(uint16_t ch)  {
         Usart.TDR.Set(ch);
     }
 
-    void csUsart::Transmit(const uint8_t* data, int length) {
-        while (length > 0) {
-            while (Usart.ISR.TXE() == false)
+    int csUsart::Read(uint8_t* data, int length) {
+        int count = length;
+        while (count > 0) {
+            while (DataReceived() == false) {
                 continue;
-            SendData(*data++);
-            --length;
+            }
+            *data++ = (uint8_t)ReadChar();
+            --count;
         }
+        return length;
     }
 
-    void csUsart::Transmit(const char* data, int length) {
-        Transmit((uint8_t*)data, length);
+    int csUsart::Write(uint8_t* data, int length) {
+        int count = length;
+        while (count > 0) {
+            while (TransmitReady() == false)
+                continue;
+            WriteChar(*data++);
+            --count;
+        }
+        return length;
     }
 
-    void csUsart::TransmitStr(const char* str) {
-        Transmit((uint8_t*)str, strlen(str));
+    int csUsart::Write(char* data, int length) {
+        return Write((uint8_t*)data, length);
     }
 
-    void csUsart::Transmit(const uint16_t* data, int length) const {
-        //Transmit<uint16_t>(data, length);
+    int csUsart::WriteStr(const char* str) {
+        return Write((uint8_t*)str, strlen(str));
     }
 }

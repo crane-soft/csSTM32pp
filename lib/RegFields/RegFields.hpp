@@ -27,7 +27,7 @@ namespace csSFRegs {
     inline uint32_t getSFRField(const uintptr_t mRegAddr, const uint16_t BitPos, const uint16_t BitWidth) {
         const uint32_t mMask = FieldMask(BitPos, BitWidth);
         return (*(volatile uint32_t*)mRegAddr & mMask) >> BitPos;
-    }
+        }
 
     inline void setSFRField(const uintptr_t mRegAddr, const uint16_t BitPos, const uint16_t BitWidth, uint32_t Value) {
         const uint32_t mMask = FieldMask(BitPos, BitWidth);
@@ -47,4 +47,4 @@ namespace csSFRegs {
     };
 
     void SetFieldArray(volatile uint32_t Reg[], const uint32_t FieldNo, const enFieldWidth FieldWidth, const uint32_t Value);
- }
+}

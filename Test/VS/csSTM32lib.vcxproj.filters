@@ -1,10 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
-    <Filter Include="Source Files">
-      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
-      <Extensions>cpp;c;cc;cxx;c++;cppm;ixx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
-    </Filter>
     <Filter Include="lib">
       <UniqueIdentifier>{4ca50afd-2503-4074-b6a5-688664607a0b}</UniqueIdentifier>
     </Filter>
@@ -26,6 +22,13 @@
     <Filter Include="lib\Utils">
       <UniqueIdentifier>{84cf7ffe-f474-4b80-88b9-d23e30b75060}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Usart_IRQ">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>cpp;c;cc;cxx;c++;cppm;ixx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    </Filter>
+    <Filter Include="I2Csniffer">
+      <UniqueIdentifier>{a4164a5d-68e3-45a7-bfb7-2ac3a2d26520}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\..\lib\Drivers\csRCC.cpp">
@@ -43,8 +46,14 @@
     <ClCompile Include="..\..\lib\RegFields\RegFields.cpp">
       <Filter>lib\RegFields</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\lib\Samples\Usart_IRQ.cpp">
-      <Filter>Source Files</Filter>
+    <ClCompile Include="..\..\examples\Usart_IRQ\main.cpp">
+      <Filter>Usart_IRQ</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\examples\I2Csniffer\I2Csniffer.cpp">
+      <Filter>I2Csniffer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\examples\I2Csniffer\main.cpp">
+      <Filter>I2Csniffer</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -110,6 +119,12 @@
     </ClInclude>
     <ClInclude Include="..\..\lib\Utils\ISRtable.hpp">
       <Filter>lib\Utils</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\examples\I2Csniffer\I2Csniffer.hpp">
+      <Filter>I2Csniffer</Filter>
+    </ClInclude>
+    <ClInclude Include="CMSIS\cmsis.h">
+      <Filter>lib\Cortex-M0</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

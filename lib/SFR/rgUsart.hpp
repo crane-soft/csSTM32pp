@@ -50,8 +50,8 @@ namespace csSFRegs {
 		constexpr uintptr_t UsartRegAddr(const USART::enNo UsartNo, const uint32_t offs) {
 			return (USART_BaseAddr[(int)UsartNo] + offs);
 		} 
-
 		static constexpr uint32_t AllErrorBits = FieldMask(0, 4) | BitMask(11);
+
 
 	public:
 		constexpr rgUSART(const USART::enNo UsartNo) :
@@ -94,7 +94,7 @@ namespace csSFRegs {
 			RW_BIT(IDLEIE, 4)      // IDLE interrupt enable
 			RW_BIT(TE, 3)          // Transmitter enable
 			RW_BIT(RE, 2)          // Receiver enable
-			RW_BIT(UESM, 1)		// USART enable in Stop mode 
+			RW_BIT(UESM, 1)			// USART enable in Stop mode 
 			RW_BIT(UE,0)
 		
 			void WorldLength(USART::WorldLength wlength) const {
@@ -223,6 +223,7 @@ namespace csSFRegs {
 			RO_BIT(NF, 2)         // START bit Noise detection flag
 			RO_BIT(FE, 1)         // Framing error
 			RO_BIT(PE, 0)         // Parity error
+
 
 			uint32_t AnyError() const {
 				return Get() & AllErrorBits;

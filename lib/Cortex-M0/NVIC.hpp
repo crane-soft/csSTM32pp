@@ -35,9 +35,18 @@ namespace csSTMlib {
             EnableIRQ(IRQn);
         }
 
+        static int ReadDisableIRQ(enIrqNo IRQn) {
+            int IRQenabled = 0;
+            if ((int)IRQn >= 0) {
+                IRQenabled = getSFRBit(ICER_ADDR,(uint16_t)IRQn);
+                setSFRBit(ICER_ADDR, (uint16_t)IRQn, 1);
+            }
+            return IRQenabled;
+        }
+
         static void DisableIRQ(enIrqNo IRQn) {
             if ((int)IRQn >= 0) {
-                setSFRBit(ISER_ADDR, (uint16_t)IRQn, 0);
+                setSFRBit(ICER_ADDR, (uint16_t)IRQn, 1);
             }
         }
     };

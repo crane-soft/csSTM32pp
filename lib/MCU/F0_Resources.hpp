@@ -70,6 +70,7 @@ namespace MCU {
 		USART1_RX_PB7	= AF_PORT_PIN(0, GPIONo::PB, 7),
 	};
 
+	/*
 	enum class Usart1_TxPorts {
 		TX_PA9 = (int)AlFuncPort::USART1_TX_PA9,
 		TX_PB6 = (int)AlFuncPort::USART1_TX_PB6
@@ -83,7 +84,7 @@ namespace MCU {
 	enum class Usart2_TxPorts {
 		TX_PA14 = (int)AlFuncPort::USART2_TX_PA14,
 		TX_PA2 = (int)AlFuncPort::USART2_TX_PA2,
-	};
+	};*/
 
 	enum class Usart2_RxPorts {
 		RX_PA3 = (int)AlFuncPort::USART2_RX_PA3,
@@ -145,6 +146,7 @@ namespace MCU {
 	  SPI2_IRQn = 26,			// SPI2 global Interrupt       
 	  USART1_IRQn = 27,			// USART1 global Interrupt & EXTI Line25 Interrupt (USART1 wakeup) 
 	  USART2_IRQn = 28,			// USART2 global Interrupt     
+	  USARTx_IRQn = 29,			// other USART Interrupts     
 	  CEC_CAN = 30,				// CEC and CAN global Interrupts & EXTI Line27 Interrupt           
 	  USB_IRQn = 31,			// USB global Interrupt  & EXTI Line18 Interrupt 
 	  Max_IQs = 32
