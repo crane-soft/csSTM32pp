@@ -6,19 +6,25 @@ namespace csSFRegs {
 
 
 #define RO_BIT(NAME,BIT) \
-			uint32_t NAME() const { return getBit(BIT); }
+			uint32_t NAME() const { return getBit(BIT);}
+
+#define W1_BIT(NAME,BIT) \
+			void setw1 ## NAME() const { setw1Bit(BIT); } 
 
 #define WO_BIT(NAME,BIT) \
-			void set ## NAME(uint16_t Value) const { setBit(BIT, Value); } \
+			void set ## NAME() const { setBit(BIT); } \
+			void clr ## NAME() const { clrBit(BIT); } \
+            void set ## NAME(uint16_t Value) const { setBit(BIT, Value); }
 
 #define RW_BIT(NAME,BIT) \
-			void set ## NAME(uint16_t Value) const { setBit(BIT, Value); } \
-			uint32_t NAME() const { return getBit(BIT); }
+            RO_BIT(NAME,BIT) \
+            WO_BIT(NAME,BIT) 
 
 #define CLOCK_BIT(NAME,BIT) \
-			void Ena ## NAME() const { EnaClock(BIT, 1); } \
-			void Ena ## NAME(uint16_t Value) const { EnaClock(BIT, Value); } \
-			uint32_t NAME() const { return getBit(BIT); }
+            RO_BIT(NAME,BIT) \
+			void set ## NAME() const { setClock(BIT); } \
+			void clr ## NAME() const { clrBit(BIT); } \
+			void set ## NAME(uint16_t Value) const { setClock(BIT, Value); } 
 
 #define RO_FIELD(NAME,BIT,WIDTH) \
 			uint32_t NAME() const { return getField(BIT,WIDTH); }
@@ -47,6 +53,18 @@ namespace csSFRegs {
 
         uint32_t  operator()() const { return Get(); }
 
+        void setBit(const uint16_t BitPos) const {
+            setSFRBit(mRegAddr, BitPos);
+        }
+
+        void clrBit(const uint16_t BitPos) const {
+            clrSFRBit(mRegAddr, BitPos);
+        }
+
+        void setw1Bit(const uint16_t BitPos) const {
+            setw1SFRBit(mRegAddr, BitPos);
+        }
+
         void setBit(const uint16_t BitPos, uint32_t Value) const {
             setSFRBit(mRegAddr, BitPos, Value);
         }
@@ -63,11 +81,11 @@ namespace csSFRegs {
             setSFRField(mRegAddr, BitPos, BitWidth, Value);
         }
 
-        void EnaClock(const uint16_t BitPos, uint32_t Value = 1) const {
+        void setClock(const uint16_t BitPos, uint32_t Value = 1) const {
             setBit(BitPos, Value);
             // The ST HAL reads the individual enable bit that was just written, this guaranteeing to be the correct clock :
             // The read will not complete until the clock is active, so a single read is sufficient I think.
-            volatile uint32_t tmpreg = getBit(BitPos);
+            volatile uint32_t tmpreg = getSFRBit(mRegAddr, BitPos);
             UNUSED(tmpreg);
         }
 
@@ -95,10 +113,22 @@ namespace csSFRegs {
 
         uint32_t  operator()() const { return Get(); }
 
+        void setBit(const uint16_t BitPos) const {
+            setSFRBit(mRegAddr, BitPos);
+        }
+
+        void clrBit(const uint16_t BitPos) const {
+            clrSFRBit(mRegAddr, BitPos);
+        }
+
+        void setw1Bit(const uint16_t BitPos) const {
+            setw1SFRBit(mRegAddr, BitPos);
+        }
 
         void setBit(const uint16_t BitPos, uint32_t Value) const {
             setSFRBit(mRegAddr, BitPos, Value);
         }
+
 
         uint32_t getBit(const uint16_t BitPos) const {
             return getSFRBit(mRegAddr, BitPos);
@@ -116,7 +146,7 @@ namespace csSFRegs {
             setSFRMask(mRegAddr, BitMask);
         }
 
-    private:
+    protected:
         const uintptr_t mRegAddr;
     };
 }

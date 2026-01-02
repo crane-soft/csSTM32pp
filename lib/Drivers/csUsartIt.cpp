@@ -22,7 +22,7 @@ namespace csSTMlib {
     }
 
     void csUsartIt::EnableIRQ(enIrqPriority priority) {
-        Usart.CR1.setRXNEIE(1);
+        Usart.CR1.setRXNEIE();
         NVIC::EnableIRQ(UartIrqNo, priority);
     }
 
@@ -33,10 +33,10 @@ namespace csSTMlib {
 
     void csUsartIt::set_atomic_TXEIE() 
     {
-        int IRQenabled = NVIC::ReadDisableIRQ(UartIrqNo);
-        Usart.CR1.setTXEIE(1); 
+        int IRQenabled = NVIC::ReadandDisableIRQ(UartIrqNo);
+        Usart.CR1.setTXEIE(); 
         if (IRQenabled)
-            NVIC::EnableIRQ(UartIrqNo);
+           NVIC::EnableIRQ(UartIrqNo);
     }
 
     bool csUsartIt::DataReceived() const {
@@ -48,6 +48,10 @@ namespace csSTMlib {
 
     int csUsartIt::BytesToRead() const {
         return RxFifo.Available();
+    }
+
+    int csUsartIt::BytesToWrite() const {
+        return TxFifo.FreeLeft();
     }
 
     uint16_t csUsartIt::ReadChar() {
@@ -93,7 +97,7 @@ namespace csSTMlib {
                     Usart.TDR.Set(txData);
                 } else {
                     // disable tx interrupt if no more data
-                    Usart.CR1.setTXEIE(0);
+                    Usart.CR1.clrTXEIE();
                 }
             }
         }

@@ -40,9 +40,6 @@
     <ClCompile Include="..\..\lib\Drivers\csUsartIt.cpp">
       <Filter>lib\Drivers</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\lib\Utils\ISRHandler.cpp">
-      <Filter>lib\Utils</Filter>
-    </ClCompile>
     <ClCompile Include="..\..\lib\RegFields\RegFields.cpp">
       <Filter>lib\RegFields</Filter>
     </ClCompile>
@@ -117,14 +114,14 @@
     <ClInclude Include="..\..\lib\RegFields\SFReg.hpp">
       <Filter>lib\RegFields</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\lib\Utils\ISRtable.hpp">
-      <Filter>lib\Utils</Filter>
-    </ClInclude>
     <ClInclude Include="..\..\examples\I2Csniffer\I2Csniffer.hpp">
       <Filter>I2Csniffer</Filter>
     </ClInclude>
     <ClInclude Include="CMSIS\cmsis.h">
       <Filter>lib\Cortex-M0</Filter>
     </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="cpp.hint" />
   </ItemGroup>
 </Project>

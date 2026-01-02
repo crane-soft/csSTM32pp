@@ -15,6 +15,21 @@ namespace csSFRegs {
         return (*(volatile uint32_t*)mRegAddr & BitMask(BitPos)) != 0;
     }
 
+    inline void setSFRBit(const uintptr_t mRegAddr, const uint16_t BitPos) {
+        volatile uint32_t* rPtr = (uint32_t*)mRegAddr;
+        *rPtr = (*rPtr | BitMask(BitPos));
+    }
+
+    inline void clrSFRBit(const uintptr_t mRegAddr, const uint16_t BitPos) {
+        volatile uint32_t* rPtr = (uint32_t*)mRegAddr;
+        *rPtr = (*rPtr & ~BitMask(BitPos));
+    }
+
+    inline void setw1SFRBit(const uintptr_t mRegAddr, const uint16_t BitPos) {
+        volatile uint32_t* rPtr = (uint32_t*)mRegAddr;
+        *rPtr = BitMask(BitPos);
+    }
+
     inline void setSFRBit(const uintptr_t mRegAddr, const uint16_t BitPos, uint32_t Value)  {
         const uint32_t mMask = BitMask(BitPos);
         volatile uint32_t* rPtr = (uint32_t*)mRegAddr;
@@ -24,10 +39,11 @@ namespace csSFRegs {
             *rPtr = (*rPtr & ~mMask);
     }
 
+
     inline uint32_t getSFRField(const uintptr_t mRegAddr, const uint16_t BitPos, const uint16_t BitWidth) {
         const uint32_t mMask = FieldMask(BitPos, BitWidth);
         return (*(volatile uint32_t*)mRegAddr & mMask) >> BitPos;
-        }
+    }
 
     inline void setSFRField(const uintptr_t mRegAddr, const uint16_t BitPos, const uint16_t BitWidth, uint32_t Value) {
         const uint32_t mMask = FieldMask(BitPos, BitWidth);
@@ -46,5 +62,6 @@ namespace csSFRegs {
         f8bits = 3	// 2^3
     };
 
-    void SetFieldArray(volatile uint32_t Reg[], const uint32_t FieldNo, const enFieldWidth FieldWidth, const uint32_t Value);
+    void SetArrayField(volatile uint32_t Reg[], const uint32_t FieldNo, const enFieldWidth FieldWidth, const uint32_t Value);
+    uint32_t ArrayField(volatile uint32_t Reg[], const uint32_t FieldNo, const enFieldWidth FieldWidth);
 }

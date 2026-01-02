@@ -151,4 +151,9 @@ namespace MCU {
 	  USB_IRQn = 31,			// USB global Interrupt  & EXTI Line18 Interrupt 
 	  Max_IQs = 32
 	};
+
+#define IRQ_SetHandler(IRQ,CLASS) extern "C" {void IRQ (void) { CLASS.ISRHandler();}}
+#define Set_SysTick_Handler(class)	IRQ_SetHandler(SysTick_Handler,class)
+#define Set_USART2_Handler(class)	IRQ_SetHandler(USART2_IRQHandler,class)
+#define Set_EXTI0_1_Handler(class)	IRQ_SetHandler(EXTI0_1_IRQHandler,class)
 }

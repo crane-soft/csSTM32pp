@@ -62,13 +62,13 @@ namespace csSTMlib {
 
 			mSyst->LOAD = ticks;
 			mSyst->VAL = 0;
-			SYST_CSR.setCLKSOURCE(1);
-			SYST_CSR.setENABLE(1);
+			SYST_CSR.setCLKSOURCE();
+			SYST_CSR.setENABLE();
 		}
 
 		void Enable_INT()
 		{
-			SYST_CSR.setTICKINT(1);
+			SYST_CSR.setTICKINT();
 		}
 
 		uint32_t CounterValue()

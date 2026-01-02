@@ -18,15 +18,22 @@ namespace csSTMlib {
     public:
         static void SetPriority(enIrqNo IRQn, enIrqPriority priority)  {
             if (((int)IRQn >= 0) && (IRQn < enIrqNo::Max_IQs)) {
-                SCB::SetPriorityField((int)IRQn, priority, (uint32_t*)IPR_ADDR);
+                SCB::SetPriorityField((uint32_t*)IPR_ADDR, (int)IRQn, priority);
             } else {
                 SCB::SetSysPriority(IRQn, priority);
             }
         }
 
+        static uint32_t Priority(enIrqNo IRQn) {
+            if (((int)IRQn >= 0) && (IRQn < enIrqNo::Max_IQs)) {
+                return SCB::PriorityField((uint32_t*)IPR_ADDR, (int)IRQn);
+            } else {
+                return SCB::SysPriority(IRQn);
+            }
+        }
         static void EnableIRQ(enIrqNo IRQn) {
             if ((int)IRQn >= 0) {
-                setSFRBit(ISER_ADDR, (uint16_t)IRQn, 1);
+                setw1SFRBit(ISER_ADDR, (uint16_t)IRQn);
             }
         }
 
@@ -35,19 +42,46 @@ namespace csSTMlib {
             EnableIRQ(IRQn);
         }
 
-        static int ReadDisableIRQ(enIrqNo IRQn) {
+        static bool IRQEnabled(enIrqNo IRQn) {
+            if ((int)IRQn >= 0) {
+                return getSFRBit(ISER_ADDR, (uint16_t)IRQn);
+            }
+            return false;
+        }
+
+        static int ReadandDisableIRQ(enIrqNo IRQn) {
             int IRQenabled = 0;
             if ((int)IRQn >= 0) {
-                IRQenabled = getSFRBit(ICER_ADDR,(uint16_t)IRQn);
-                setSFRBit(ICER_ADDR, (uint16_t)IRQn, 1);
+                IRQenabled = getSFRBit(ISER_ADDR,(uint16_t)IRQn);
+                setw1SFRBit(ICER_ADDR, (uint16_t)IRQn);
             }
             return IRQenabled;
         }
 
         static void DisableIRQ(enIrqNo IRQn) {
             if ((int)IRQn >= 0) {
-                setSFRBit(ICER_ADDR, (uint16_t)IRQn, 1);
+                setw1SFRBit(ICER_ADDR, (uint16_t)IRQn);
             }
         }
+
+        static void SetPendingIRQ(enIrqNo IRQn) {
+            if ((int)IRQn >= 0) {
+                setw1SFRBit(ISPR_addr, (uint16_t)IRQn);
+            }
+        }
+
+        static void ClearPendingIRQ(enIrqNo IRQn) {
+            if ((int)IRQn >= 0) {
+                setw1SFRBit(ICPR_ADDR, (uint16_t)IRQn);
+            }
+        }
+
+        static bool PendingIRQ(enIrqNo IRQn) {
+            if ((int)IRQn >= 0) {
+                return getSFRBit(ISPR_addr, (uint16_t)IRQn);
+            }
+            return false;
+        }
+
     };
 }

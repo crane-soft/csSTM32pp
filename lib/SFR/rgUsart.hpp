@@ -188,11 +188,11 @@ namespace csSFRegs {
 			constexpr RQR_REG(uintptr_t RegAddr) :
 				SFReg(RegAddr) {
 			}
-			WO_BIT(TXFRQ, 4)   // Transmit data flush request
-			WO_BIT(RXFRQ, 3)   // Receive data flush request
-			WO_BIT(MMRQ, 2)    // Mute mode request
-			WO_BIT(SBKRQ, 1)   // Send break request
-			WO_BIT(ABRRQ, 0)   // Auto baud rate request
+			W1_BIT(TXFRQ, 4)   // Transmit data flush request
+			W1_BIT(RXFRQ, 3)   // Receive data flush request
+			W1_BIT(MMRQ, 2)    // Mute mode request
+			W1_BIT(SBKRQ, 1)   // Send break request
+			W1_BIT(ABRRQ, 0)   // Auto baud rate request
 		};
 
 		class ISR_REG : public SFReg {

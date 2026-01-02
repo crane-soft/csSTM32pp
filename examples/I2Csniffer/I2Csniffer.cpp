@@ -5,6 +5,7 @@ I2Csniffer::I2Csniffer(const csGPIO_Output &TP) :
 	SCL(GPIONo::PA, 0),
 	SDA(GPIONo::PA, 1)
 {
+	BuffPtr = 0;
 }
 
 void I2Csniffer::Start() {
@@ -44,12 +45,11 @@ void I2Csniffer::ISRHandler() {
 				if (++BuffIdx >= NUM_BUFFERS)
 					BuffIdx = 0;
 				SDA.SetFallingTrigger(false);
-				SDA.SetRisingTrigger(true);		// Stop bit detection at SDA falling edge
+				SDA.SetRisingTrigger(true);		// Stop bit detection at SDA rising edge
 
 			} else {
 				// Stop detected
 				Reset();
-
 				BuffPtr[0] = LOG_START;
 				BuffPtr[1] = ByteCount;
 				if (++TxCnt >= (NUM_BUFFERS-1)) {
@@ -59,19 +59,20 @@ void I2Csniffer::ISRHandler() {
 			}
 		}
 		SDA.clrEvent();
-
 	}
 	if (SCL.Event()) {	// SLC event only at rising edge
 		TP_Isr = 1;
-		DataByte = (DataByte << 1) | (uint8_t) SDA();	// MSB first -> left shift
-		if (++BitCount == 8) {
-			if (ByteCount < MAX_I2CBYTE) {
-				BuffPtr[ByteCount] = DataByte;
-				++ByteCount;
+		if (I2Cstate == enI2Cstate::RcvData) {
+			DataByte = (DataByte << 1) | (uint8_t)SDA();	// MSB first -> left shift
+			if (++BitCount == 8) {
+				if (ByteCount < MAX_I2CBYTE) {
+					BuffPtr[ByteCount] = DataByte;
+					++ByteCount;
+				}
+			} else {
+				if (BitCount == 9)
+					BitCount = 0;
 			}
-		} else {
-			if (BitCount == 9)
-				BitCount = 0;
 		}
 		SCL.clrEvent();
 	}
@@ -80,9 +81,10 @@ void I2Csniffer::ISRHandler() {
 
 void I2Csniffer::I2Clog(csUsartIt &Usart) {
 	if (TxCnt > 0) {
-		if (Usart.TransmitReady()== 0) {
-			uint8_t *TxBuff = I2CBuffer[TxIdx];;
-			Usart.Write (TxBuff ,TxBuff[1]);
+		uint8_t* TxBuff = I2CBuffer[TxIdx];
+		int txLength = TxBuff[1];
+		if (Usart.BytesToWrite() >= txLength) {
+			Usart.Write (TxBuff ,txLength);
 			if (++TxIdx >= NUM_BUFFERS )
 				TxIdx = 0;
 			--TxCnt;

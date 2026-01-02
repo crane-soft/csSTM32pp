@@ -8,7 +8,8 @@ using namespace csSTMlib;
 #define NUM_BUFFERS	5
 #define LOG_START 0xC7;
 
-class I2Csniffer : private csIRQVector {
+
+class I2Csniffer {
 public:
 	I2Csniffer(const csGPIO_Output &TP);
 	void Start();

@@ -142,7 +142,7 @@ namespace csSFRegs {
 			uint32_t GPIO_PinMask = mPinMask;
 			while (GPIO_PinMask != 0) {
 				if (GPIO_PinMask & 1) {
-					SetFieldArray(CfgReg, FieldNo, Width, Value);
+					SetArrayField(CfgReg, FieldNo, Width, Value);
 				}
 				++FieldNo;
 				GPIO_PinMask >>= 1;

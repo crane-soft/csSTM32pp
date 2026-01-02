@@ -142,11 +142,9 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="..\..\examples\I2Csniffer\I2Csniffer.cpp" />
-    <ClCompile Include="..\..\examples\I2Csniffer\main.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
-    </ClCompile>
+    <ClCompile Include="..\..\examples\I2Csniffer\main.cpp" />
     <ClCompile Include="..\..\examples\Usart_IRQ\main.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">false</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
     </ClCompile>
     <ClCompile Include="..\..\lib\Drivers\csRCC.cpp" />
     <ClCompile Include="..\..\lib\Drivers\csUsart.cpp" />
@@ -154,7 +152,6 @@
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">false</ExcludedFromBuild>
     </ClCompile>
     <ClCompile Include="..\..\lib\RegFields\RegFields.cpp" />
-    <ClCompile Include="..\..\lib\Utils\ISRHandler.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\..\examples\I2Csniffer\I2Csniffer.hpp" />
@@ -179,9 +176,11 @@
     <ClInclude Include="..\..\lib\SFR\rgRcc.hpp" />
     <ClInclude Include="..\..\lib\SFR\rgUsart.hpp" />
     <ClInclude Include="..\..\lib\Utils\csFifo.h" />
-    <ClInclude Include="..\..\lib\Utils\ISRtable.hpp" />
     <ClInclude Include="..\..\lib\Utils\SysTimer.hpp" />
     <ClInclude Include="CMSIS\cmsis.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="cpp.hint" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

@@ -19,8 +19,8 @@ namespace csSTMlib {
         // Disable Usart + Reset all Bits
         // That is per default 8-bit no parity
         Usart.CR1.Reset();
-        Usart.CR1.setTE(1);
-        Usart.CR1.setRE(1);
+        Usart.CR1.setTE();
+        Usart.CR1.setRE();
 
         Usart.CR2.Reset();
         Usart.CR2.setSTOP((int)StopBits::Stop_1);
@@ -28,7 +28,7 @@ namespace csSTMlib {
         if (SetBaudrate(Baudrate) == false)
             return false;
 
-        Usart.CR1.setUE(1); // Enable Usart
+        Usart.CR1.setUE(); // Enable Usart
         return true;
     }
 

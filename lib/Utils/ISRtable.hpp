@@ -7,8 +7,7 @@
 using namespace MCU;
 using namespace csSFRegs;
 
-#define IRQ_SetHandler(IRQ,CLASS) extern "C" void IRQ ## _IRQHandler(void) { CLASS ##.ISRHandler();}
-
+/*
 namespace csSTMlib {
 
 	class csIRQVector {
@@ -48,4 +47,4 @@ namespace csSTMlib {
 		csIRQVector DfHandler;
 
 	};
-}
+} */

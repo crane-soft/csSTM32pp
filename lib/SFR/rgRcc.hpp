@@ -117,21 +117,21 @@ namespace csSFRegs {
 
 		class CIR_REG : public SFRegT<CIR_Addr> {
 		public:
-			WO_BIT(CSSC, 23)         // Clock security system interrupt clear
-			WO_BIT(HSI48RDYC, 22)   // HSI48 Ready Interrupt Clear
+			WO_BIT(CSSC, 23)			// Clock security system interrupt clear
+			WO_BIT(HSI48RDYC, 22)		// HSI48 Ready Interrupt Clear
 			WO_BIT(HSI14RDYC, 21)       // HSI 14 MHz Ready Interrupt Clear
 			WO_BIT(PLLRDYC, 20)         // PLL Ready Interrupt Clear
 			WO_BIT(HSERDYC, 19)         // HSE Ready Interrupt Clear
 			WO_BIT(HSIRDYC, 18)         // HSI Ready Interrupt Clear
 			WO_BIT(LSERDYC, 17)         // LSE Ready Interrupt Clear
 			WO_BIT(LSIRDYC, 16)         // LSI Ready Interrupt Clear
-			RW_BIT(HSI48RDYIE, 14)     // HSI48 ready interrupt enable
-			RW_BIT(HSI14RDYE, 13)      // HSI14 ready interrupt enable
-			RW_BIT(PLLRDYIE, 12)       // PLL Ready Interrupt Enable
-			RW_BIT(HSERDYIE, 11)       // HSE Ready Interrupt Enable
-			RW_BIT(HSIRDYIE, 10)       // HSI Ready Interrupt Enable
-			RW_BIT(LSERDYIE, 9)        // LSE Ready Interrupt Enable
-			RW_BIT(LSIRDYIE, 8)        // LSI Ready Interrupt Enable
+			RW_BIT(HSI48RDYIE, 14)		// HSI48 ready interrupt enable
+			RW_BIT(HSI14RDYE, 13)		// HSI14 ready interrupt enable
+			RW_BIT(PLLRDYIE, 12)		// PLL Ready Interrupt Enable
+			RW_BIT(HSERDYIE, 11)		// HSE Ready Interrupt Enable
+			RW_BIT(HSIRDYIE, 10)		// HSI Ready Interrupt Enable
+			RW_BIT(LSERDYIE, 9)			// LSE Ready Interrupt Enable
+			RW_BIT(LSIRDYIE, 8)			// LSI Ready Interrupt Enable
 			RO_BIT(CSSF, 7)             // Clock Security System Interrupt flag
 			RO_BIT(HSI48RDYF, 6)        // HSI48 ready interrupt flag
 			RO_BIT(HSI14RDYF, 5)        // HSI14 ready interrupt flag
@@ -188,7 +188,7 @@ namespace csSFRegs {
 			CLOCK_BIT(DMA1EN, 0)    // DMA1 clock enable
 
 			void Enable_GPIO_Clock(const int GPIONo)  const {
-				EnaClock((uint16_t)(17 + GPIONo), 1);
+				setClock((uint16_t)(17 + GPIONo), 1);
 			}
 		};
 
@@ -243,14 +243,15 @@ namespace csSFRegs {
 		};
 		class CSR_REG : public SFRegT<CSR_Addr> {
 		public:
-			RW_BIT(LPWRRSTF, 31)       // Low-power reset flag
-			RW_BIT(WWDGRSTF, 30)       // Window watchdog reset flag
-			RW_BIT(IWDGRSTF, 29)       // Independent watchdog reset flag
-			RW_BIT(SFTRSTF, 28)        // Software reset flag
-			RW_BIT(PORRSTF, 27)        // POR/PDR reset flag
-			RW_BIT(PINRSTF, 26)        // PIN reset flag
-			RW_BIT(OBLRSTF, 25)        // Option byte loader reset flag
+			RO_BIT(LPWRRSTF, 31)       // Low-power reset flag
+			RO_BIT(WWDGRSTF, 30)       // Window watchdog reset flag
+			RO_BIT(IWDGRSTF, 29)       // Independent watchdog reset flag
+			RO_BIT(SFTRSTF, 28)        // Software reset flag
+			RO_BIT(PORRSTF, 27)        // POR/PDR reset flag
+			RO_BIT(PINRSTF, 26)        // PIN reset flag
+			RO_BIT(OBLRSTF, 25)        // Option byte loader reset flag
 			RW_BIT(RMVF, 24)           // Remove reset flag
+			RO_BIT(V18PWRRSTF,23)		// Reset flag of the 1.8 V domain.
 			RO_BIT(LSIRDY, 1)           // Internal low speed oscillator ready
 			RW_BIT(LSION, 0)           // Internal low speed oscillator enable
 		};

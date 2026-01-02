@@ -41,6 +41,11 @@
 			<locationURI>virtual:/virtual</locationURI>
 		</link>
 		<link>
+			<name>examples/I2Csniffer</name>
+			<type>2</type>
+			<locationURI>virtual:/virtual</locationURI>
+		</link>
+		<link>
 			<name>examples/Uasrt_IRQ</name>
 			<type>2</type>
 			<locationURI>virtual:/virtual</locationURI>
@@ -74,6 +79,21 @@
 			<name>lib/Utils</name>
 			<type>2</type>
 			<locationURI>virtual:/virtual</locationURI>
+		</link>
+		<link>
+			<name>examples/I2Csniffer/I2Csniffer.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/examples/I2Csniffer/I2Csniffer.cpp</locationURI>
+		</link>
+		<link>
+			<name>examples/I2Csniffer/I2Csniffer.hpp</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/examples/I2Csniffer/I2Csniffer.hpp</locationURI>
+		</link>
+		<link>
+			<name>examples/I2Csniffer/main.cpp</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/examples/I2Csniffer/main.cpp</locationURI>
 		</link>
 		<link>
 			<name>examples/Uasrt_IRQ/main.cpp</name>

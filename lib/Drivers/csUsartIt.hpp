@@ -8,7 +8,7 @@
 namespace csSTMlib {
     typedef csTypFifo<uint8_t> UsartFifo;
 
-    class csUsartIt : public csUsart, protected csIRQVector, protected csTimerTask {
+    class csUsartIt : public csUsart, protected csTimerTask {
     public:
         csUsartIt(const USART::enNo UsartNo, const rgUSART& usart, UsartFifo& rxFifo, UsartFifo& txFifo);
 
@@ -16,14 +16,15 @@ namespace csSTMlib {
         bool TransmitReady() const override;
 
         int BytesToRead() const;
+        int BytesToWrite() const;
         uint16_t ReadChar() override;
         void WriteChar(uint16_t ch) override;
         virtual int Write(uint8_t* data, int length) override;
 
         void EnableIRQ(enIrqPriority priority);
         void ConnctTimer(csSysTimer &Timer);
+        void ISRHandler();
     protected:
-        void ISRHandler() override;
         void TimerTask()override {} ;
         virtual void RxHandler(uint16_t rxData);
         virtual bool TxHandler(uint16_t &txData);
@@ -39,11 +40,9 @@ namespace csSTMlib {
     template<const USART::enNo UsartNo, const int RxFifoSize = 16, const int TxFifoSize = 16 >
     class csUsartItn : public csUsartIt  {
     public:
-        csUsartItn(csISRTable& isrTable) :
+        csUsartItn() :
             csUsartIt(UsartNo, UsartRegs, RxFifoBuff,TxFifoBuff) 
-        {
-            isrTable.USART_IRQ_Vector[(int)UsartNo] = this;
-        }
+        {}
 
     private:
         static constexpr rgUSART UsartRegs = rgUSART(UsartNo);

@@ -58,10 +58,7 @@ namespace csSFRegs {
 
 		static void PrefetchEnable(bool enable)
 		{
-			if (enable)
-				ACR.setPRFTBE(1);
-			else
-				ACR.setPRFTBE(0);
+			ACR.setPRFTBE(enable ? 1 :0);
 		}
 
 	};

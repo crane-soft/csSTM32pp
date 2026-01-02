@@ -8,9 +8,11 @@
 
 using namespace csSTMlib;
 
-csISRTable ISRTable;
-csUsartItn<USART::enNo::USART2,16,64>	Usart2(ISRTable);
-csSysTimer SysTimer(ISRTable);
+csUsartItn<USART::enNo::USART2,16,64>	Usart2;
+csSysTimer SysTimer;
+
+Set_USART2_Handler(Usart2)
+Set_SysTick_Handler(SysTimer)
 
 const csGPIO_Output LED3(GPIONo::PB, 3);
 const csGPIO_Input Button(GPIONo::PB, 4);

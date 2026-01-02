@@ -24,11 +24,11 @@ namespace csSFRegs {
 		REG_RW_BIT(IMR);	// Interrupt mask register
 		REG_RW_BIT(EMR);	// Event mask register
 		REG_RW_BIT(RTSR);	// Rising trigger selection register
-		REG_RW_BIT(FTSR);
-		REG_RW_BIT(SWIER);
+		REG_RW_BIT(FTSR);	// Falling trigger selection register
+		REG_RW_BIT(SWIER);	// Software interrupt event register
 
 		// Special Function for read and clear pending bits
 		static uint32_t PR(uint16_t Bit) { return getSFRBit(PR_Addr, Bit); }	// Read pending bit
-		static void clrPR(uint16_t Bit)  { setSFRBit(PR_Addr, Bit, 1); }		// clear pending bit
+		static void clrPR(uint16_t Bit)  { setw1SFRBit(PR_Addr, Bit); }		// clear pending bit
 	};
 }

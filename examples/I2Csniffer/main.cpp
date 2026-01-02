@@ -13,16 +13,16 @@ using namespace csSTMlib;
 const csGPIO_Output LED3(GPIONo::PB, 3);
 const csGPIO_Output P1(GPIONo::PB, 4);
 
-const csGPIO_Output Out_TP1(GPIONo::PA, 4);
-const csGPIO_Output Out_TP2(GPIONo::PA, 5);
+const csGPIO_Output Out_TP1(GPIONo::PA, 3);
+//const csGPIO_Output Out_TP2(GPIONo::PA, 4);
 
-
-csISRTable ISRTable;
-csUsartItn<USART::enNo::USART2, 16, 64>	Usart2(ISRTable);
-csSysTimer SysTimer(ISRTable);
-
+csUsartItn<USART::enNo::USART2, 16, 64>	Usart2;
+csSysTimer SysTimer;
 I2Csniffer Sniffer(Out_TP1);
-IRQ_SetHandler(EXTI0_1,Sniffer)
+
+Set_USART2_Handler(Usart2)
+Set_SysTick_Handler(SysTimer)
+Set_EXTI0_1_Handler(Sniffer)
 
 void Application_Init()
 {
@@ -40,12 +40,12 @@ void Application_Init()
 	LED3.Init(1);
 	P1.Init();
 	Out_TP1.Init();
-	Out_TP2.Init();
+	//Out_TP2.Init();
 }
 
 void Ini_Uasrt()
 {
-	Usart2.Config_IOPorts((AlFuncPort)Usart2_TxPorts::TX_PA2, (AlFuncPort)Usart2_RxPorts::RX_PA15);
+	Usart2.Config_IOPorts(AlFuncPort::USART2_TX_PA2, AlFuncPort::USART2_RX_PA15);
 	Usart2.Config_AsyncN81(115200);
 	Usart2.EnableIRQ(enIrqPriority::MiddleHigh);
 }
@@ -70,12 +70,11 @@ int main(void)
 		} else {
 			LED3 = 0;
 			SysTimer.StartTimer(TimeOut, 100);
-			/*if (SysTimer.Elapsed(BlinkTimer)) {
+			if (SysTimer.Elapsed(BlinkTimer)) {
 				SysTimer.StartTimer(BlinkTimer, 500);
 				LED3.TogglePin();
-			}*/
+			}
 		}
 		Sniffer.I2Clog(Usart2);
 	}
 }
-

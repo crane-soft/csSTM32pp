@@ -28,12 +28,11 @@ namespace csSTMlib {
 		csTimerTask* next;
 	};
 
-	class csSysTimer : private csIRQVector
+	class csSysTimer
 	{
 	public:
-		csSysTimer (csISRTable & isrTable)
+		csSysTimer ()
 		{ 
-			isrTable.SysTick = this;
 			mSystemCoreClock =  8000000;
 			TaskList = 0;
 		}
@@ -88,14 +87,14 @@ namespace csSTMlib {
 			return mSystick.CounterValue();
 		}
 
-	private:
-		void ISRHandler() override
-		{
-			mTickCounter +=1;
+		void ISRHandler()  {
+			mTickCounter += 1;
 			if (TaskList != 0) {
 				TaskList->ExeTask();
 			}
 		}
+
+	private:
 
 		csTimerTask *TaskList;
 		uint32_t mSystemCoreClock;

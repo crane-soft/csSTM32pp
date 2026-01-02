@@ -65,15 +65,31 @@ namespace csSTMlib {
             if (iIRQn < 0) {
                 iIRQn = iIRQn+16;
                 if (iIRQn < 16) {
-                    SetPriorityField(iIRQn-8, priority, (uint32_t*) SHP1_Addr);
+                    SetPriorityField((uint32_t*)SHP1_Addr, iIRQn-8, priority );
                 }
             }
         }
 
-        static void SetPriorityField(int IRQn, enIrqPriority priority, volatile uint32_t* IPregs)
+        static uint32_t SysPriority(enIrqNo  IRQn) {
+            int iIRQn = (int)IRQn;
+            if (iIRQn < 0) {
+                iIRQn = iIRQn + 16;
+                if (iIRQn < 16) {
+                    return PriorityField((uint32_t*)SHP1_Addr, iIRQn - 8);
+                }
+            }
+            return 0;
+        }
+
+        static void SetPriorityField(volatile uint32_t* IPregs, int IRQn, enIrqPriority priority)
         {
             uint32_t priorBits = (uint32_t)priority << (8 - PriorityLevelBits);
-            SetFieldArray(IPregs, IRQn, enFieldWidth::f8bits, priorBits);
+            SetArrayField(IPregs, IRQn, enFieldWidth::f8bits, priorBits);
         }
+
+        static uint32_t PriorityField(volatile uint32_t* IPregs, int IRQn) {
+            return ArrayField(IPregs, IRQn, enFieldWidth::f8bits);
+        }
+
     };
 }

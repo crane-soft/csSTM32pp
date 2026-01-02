@@ -12,7 +12,7 @@ using namespace csSFRegs;
 
 namespace csSTMlib {
 
-	class csEXTI : public csGPIO_Input,  protected csIRQVector {
+	class csEXTI : public csGPIO_Input {
 		using EventCallback_t = typename std::function<int(int)>;
 
 	public:
@@ -21,14 +21,6 @@ namespace csSTMlib {
 			EventNo(PinNo)
 		{
 			IrqNo = EXTI_IrqNo(PinNo);
-		}
-
-		csEXTI(const GPIONo PortNo, const uint16_t PinNo, csISRTable& isrTable) :
-			csGPIO_Input(PortNo, PinNo),
-			EventNo(PinNo)
-		{
-			IrqNo = EXTI_IrqNo(PinNo);
-			isrTable.SetEXTIvector(IrqNo,this);
 		}
 	
 		enIrqNo getIrqNo() const {
@@ -70,8 +62,8 @@ namespace csSTMlib {
 		}
 
 		void AddEvent() {
-
 		}
+
 		void setCallback(EventCallback_t callBack) {
 			EventCallback = callBack;
 		}
@@ -81,8 +73,7 @@ namespace csSTMlib {
 			rgEXTI::setSWIER(EventNo);
 		} 
 
-	protected:
-		void ISRHandler() override {
+		void ISRHandler() {
 			int result = 0;
 			EventCallback(result);
 		}

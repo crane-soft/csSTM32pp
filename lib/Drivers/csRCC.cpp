@@ -4,8 +4,8 @@ namespace csSTMlib
 {
     void csRCC::Init() const
     {
-        APB2ENR.EnaSYSCFGEN(1); // SYSCFG & COMP clock enable
-        APB1ENR.EnaPWREN(1);    // Power interface clock enable
+        APB2ENR.setSYSCFGEN(); // SYSCFG & COMP clock enable
+        APB1ENR.setPWREN();    // Power interface clock enable
     }
 
     bool csRCC::Std_HSI8_ClockConfig() const
@@ -37,7 +37,7 @@ namespace csSTMlib
     {
         CR.setHSITRIM (TrimValue);
         if (IsSysClock(rgRCC::enSysClkSrc::HSI) == false) {
-            CR.setHSION( 1);
+            CR.setHSION();
             while (CR.HSIRDY() == 0) {
                 continue;
             }
@@ -46,8 +46,8 @@ namespace csSTMlib
 
     void csRCC::HSI14_ON(uint32_t TrimValue) const
     {
-        CR2.setHSI14DIS(1);   // disable HSI14 clock request from ADC 
-        CR2.setHSI14ON(1);
+        CR2.setHSI14DIS();   // disable HSI14 clock request from ADC 
+        CR2.setHSI14ON();
         while (CR2.HSI14RDY() == 0) {
             continue;
         }
@@ -56,7 +56,7 @@ namespace csSTMlib
 
     void csRCC::HSI48_ON() const
     {
-        CR2.setHSI48ON(1);
+        CR2.setHSI48ON();
         while (CR2.HSI48RDY() == 0) {
             continue;
         }
@@ -67,7 +67,7 @@ namespace csSTMlib
         if (CR.HSERDY() != 0) {
             // When the HSE is used as system clock or clock source for PLL in these cases it is not allowed to be disabled 
             if (IsSysClock(enSysClkSrc::HSE) == false)
-                CR.setHSEON(0);
+                CR.clrHSEON();
         }
 
     }
@@ -77,7 +77,7 @@ namespace csSTMlib
         if (CR.HSIRDY() != 0) {
             // When the HSI is used as system clock or clock source for PLL in these cases it is not allowed to be disabled 
             if (IsSysClock(enSysClkSrc::HSI) == false)
-                CR.setHSION(0);
+                CR.clrHSION();
         }
     }
 
@@ -183,13 +183,13 @@ namespace csSTMlib
     {
         switch (UsartNo) {
         case USART::enNo::USART1:
-            APB2ENR.EnaUSART1EN();
+            APB2ENR.setUSART1EN();
             break;
         case USART::enNo::USART2:
-            APB1ENR.EnaUSART2EN();
+            APB1ENR.setUSART2EN();
             break;
         case USART::enNo::USART3:
-            APB1ENR.EnaUSART3EN();
+            APB1ENR.setUSART3EN();
             break;
         default:
         	return;
