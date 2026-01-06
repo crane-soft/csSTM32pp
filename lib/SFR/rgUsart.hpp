@@ -69,10 +69,10 @@ namespace csSFRegs {
 		{}
 
 	public:
-		class CR1_REG : public SFReg {
+		class CR1_REG : public SFRegT<> {
 		public:
 			constexpr CR1_REG(uintptr_t RegAddr) :
-				SFReg(RegAddr)
+				SFRegT<>(RegAddr)
 			{}
 
 			RW_BIT(M1, 28)
@@ -104,10 +104,10 @@ namespace csSFRegs {
 			}
 		};
 
-		class CR2_REG : public SFReg {
+		class CR2_REG : public SFRegT<> {
 		public:
 			constexpr CR2_REG(uintptr_t RegAddr) :
-				SFReg(RegAddr) {
+				SFRegT<>(RegAddr) {
 			}
 
 			RW_FIELD(ADD, 24, 8)   // Address of the USART node 
@@ -130,10 +130,10 @@ namespace csSFRegs {
 			RW_BIT(ADDM7, 4)       // 7-bit Address Detection/4-bit Address Detection
 		};
 
-		class CR3_REG : public SFReg {
+		class CR3_REG : public SFRegT<> {
 		public:
 			constexpr CR3_REG(uintptr_t RegAddr) :
-				SFReg(RegAddr) {
+				SFRegT<>(RegAddr) {
 			}
 
 			RW_BIT(WUFIE, 22)		// Wake-up from Stop mode interrupt enable
@@ -157,36 +157,36 @@ namespace csSFRegs {
 			RW_BIT(EIE, 0)         // Error interrupt enable
 		};
 
-		class BRR_REG : public SFReg {
+		class BRR_REG : public SFRegT<> {
 		public:
 			constexpr BRR_REG(uintptr_t RegAddr) :
-				SFReg(RegAddr) {
+				SFRegT<>(RegAddr) {
 			}
 		};
 
-		class GTPR_REG : public SFReg {
+		class GTPR_REG : public SFRegT<> {
 		public:
 			constexpr GTPR_REG(uintptr_t RegAddr) :
-				SFReg(RegAddr) {
+				SFRegT<>(RegAddr) {
 			}
 
 			RW_FIELD(GT, 8, 8)    // Guard time value
 			RW_FIELD(PSC, 0, 8)   // Prescaler value
 		};
 
-		class RTOR_REG : public SFReg {
+		class RTOR_REG : public SFRegT<> {
 		public:
 			constexpr RTOR_REG(uintptr_t RegAddr) :
-				SFReg(RegAddr) {
+				SFRegT<>(RegAddr) {
 			}
 			RW_FIELD(BLEN, 24, 8) //  Block Length
 			RW_FIELD(RTO, 0, 24)
 		};
 
-		class RQR_REG : public SFReg {
+		class RQR_REG : public SFRegT<> {
 		public:
 			constexpr RQR_REG(uintptr_t RegAddr) :
-				SFReg(RegAddr) {
+				SFRegT<>(RegAddr) {
 			}
 			W1_BIT(TXFRQ, 4)   // Transmit data flush request
 			W1_BIT(RXFRQ, 3)   // Receive data flush request
@@ -195,10 +195,10 @@ namespace csSFRegs {
 			W1_BIT(ABRRQ, 0)   // Auto baud rate request
 		};
 
-		class ISR_REG : public SFReg {
+		class ISR_REG : public SFRegT<> {
 		public:
 			constexpr ISR_REG(uintptr_t RegAddr) :
-				SFReg(RegAddr) {
+				SFRegT<>(RegAddr) {
 			}
 
 			RO_BIT(REACK, 22)     // Receive enable acknowledge flag
@@ -230,10 +230,10 @@ namespace csSFRegs {
 			}
 		};
 
-		class ICR_REG : public SFReg {
+		class ICR_REG : public SFRegT<> {
 		public:
 			constexpr ICR_REG(uintptr_t RegAddr) :
-				SFReg(RegAddr) {
+				SFRegT<>(RegAddr) {
 			}
 			RW_BIT(WUCF, 20)   // Wake-up from Stop mode clear flag  
 			RW_BIT(CMCF, 17)   // Character match clear flag
@@ -253,17 +253,17 @@ namespace csSFRegs {
 			}
 		};
 
-		class RDR_REG : public SFReg {
+		class RDR_REG : public SFRegT<> {
 		public:
 			constexpr RDR_REG(uintptr_t RegAddr) :
-				SFReg(RegAddr)
+				SFRegT<>(RegAddr)
 			{}
 		};
 
-		class TDR_REG : public SFReg {	// Transmit data value 
+		class TDR_REG : public SFRegT<> {	// Transmit data value 
 		public:
 			constexpr TDR_REG(uintptr_t RegAddr) :
-				SFReg(RegAddr)
+				SFRegT<>(RegAddr)
 			{}
 		};
 

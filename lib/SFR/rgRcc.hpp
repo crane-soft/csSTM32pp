@@ -298,19 +298,19 @@ namespace csSFRegs {
 		}
 
 	public:
-		static constexpr CR_REG CR = CR_REG();            // Clock control register
-		static constexpr CFGR_REG CFGR = CFGR_REG();      // Clock configuration register (RCC_CFGR)
-		static constexpr CIR_REG CIR = CIR_REG();         // Clock interrupt register (RCC_CIR)
-		static constexpr APB2RSTR_REG APB2RSTR = APB2RSTR_REG(); // APB2 peripheral reset register (RCC_APB2RSTR)
-		static constexpr APB1RSTR_REG APB1RSTR = APB1RSTR_REG(); // APB1 peripheral reset register (RCC_APB1RSTR)
-		static constexpr AHBENR_REG AHBENR = AHBENR_REG();      // AHB Peripheral Clock enable register (RCC_AHBENR)
-		static constexpr APB2ENR_REG APB2ENR = APB2ENR_REG();   // APB2 peripheral clock enable register (RCC_APB2ENR)
-		static constexpr APB1ENR_REG APB1ENR = APB1ENR_REG();   // APB1 peripheral clock enable register (RCC_APB1ENR)
-		static constexpr BDCR_REG BDCR = BDCR_REG();            // Backup domain control register (RCC_BDCR)
-		static constexpr CSR_REG CSR = CSR_REG();               // Control/status register (RCC_CSR)
-		static constexpr AHBRSTR_REG AHBRSTR = AHBRSTR_REG();   // AHB peripheral reset register
-		static constexpr CFGR2_REG CFGR2 = CFGR2_REG();      // Clock configuration register 2 
-		static constexpr CFGR3_REG CFGR3 = CFGR3_REG();      // Clock configuration register 3 
-		static constexpr CR2_REG CR2 = CR2_REG();          // Clock control register 2 
+		static constexpr auto CR = CR_REG();            // Clock control register
+		static constexpr auto CFGR = CFGR_REG();      // Clock configuration register (RCC_CFGR)
+		static constexpr auto CIR = CIR_REG();         // Clock interrupt register (RCC_CIR)
+		static constexpr auto APB2RSTR = APB2RSTR_REG(); // APB2 peripheral reset register (RCC_APB2RSTR)
+		static constexpr auto APB1RSTR = APB1RSTR_REG(); // APB1 peripheral reset register (RCC_APB1RSTR)
+		static constexpr auto AHBENR = AHBENR_REG();      // AHB Peripheral Clock enable register (RCC_AHBENR)
+		static constexpr auto APB2ENR = APB2ENR_REG();   // APB2 peripheral clock enable register (RCC_APB2ENR)
+		static constexpr auto APB1ENR = APB1ENR_REG();   // APB1 peripheral clock enable register (RCC_APB1ENR)
+		static constexpr auto BDCR = BDCR_REG();            // Backup domain control register (RCC_BDCR)
+		static constexpr auto CSR = CSR_REG();               // Control/status register (RCC_CSR)
+		static constexpr auto AHBRSTR = AHBRSTR_REG();   // AHB peripheral reset register
+		static constexpr auto CFGR2 = CFGR2_REG();      // Clock configuration register 2 
+		static constexpr auto CFGR3 = CFGR3_REG();      // Clock configuration register 3 
+		static constexpr auto CR2 = CR2_REG();          // Clock control register 2 
 	};
 }

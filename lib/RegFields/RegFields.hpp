@@ -30,6 +30,11 @@ namespace csSFRegs {
         *rPtr = BitMask(BitPos);
     }
 
+    inline void setSFRMask(const uintptr_t mRegAddr, const uint32_t BitMask) {
+        volatile uint32_t* rPtr = (uint32_t*)mRegAddr;
+        *rPtr = (*rPtr | BitMask);
+    }
+
     inline void setSFRBit(const uintptr_t mRegAddr, const uint16_t BitPos, uint32_t Value)  {
         const uint32_t mMask = BitMask(BitPos);
         volatile uint32_t* rPtr = (uint32_t*)mRegAddr;
@@ -49,11 +54,6 @@ namespace csSFRegs {
         const uint32_t mMask = FieldMask(BitPos, BitWidth);
         volatile uint32_t* rPtr = (uint32_t*)mRegAddr;
         *rPtr = (*rPtr & ~mMask) | ((Value << BitPos) & mMask);
-    }
-
-    inline void setSFRMask(const uintptr_t mRegAddr, const uint32_t BitMask) {
-        volatile uint32_t* rPtr = (uint32_t*)mRegAddr;
-       *rPtr = (*rPtr | BitMask);
     }
 
     enum class enFieldWidth {

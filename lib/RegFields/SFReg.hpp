@@ -35,20 +35,44 @@ namespace csSFRegs {
 
 #define UNUSED(X) (void)X      /* To avoid gcc/g++ warnings */
 
-    // The template SFRregT class can be used primary for all peripheral moduls which has only one instance (one fixed base address)
-    template<uintptr_t mRegAddr>
-    class SFRegT {
+    template<uintptr_t... RegAddr>
+    struct SFRegTAddressHolder;
+
+    template<>
+    struct SFRegTAddressHolder<> {
+        const uintptr_t mRegAddr;
+        constexpr SFRegTAddressHolder(uintptr_t RegAddr) noexcept : mRegAddr(RegAddr) {}
+    };
+
+    template<uintptr_t RegAddr>
+    struct SFRegTAddressHolder<RegAddr> {
+        static constexpr uintptr_t mRegAddr = RegAddr;
+    };
+
+
+    template<uintptr_t... RegAddr>
+    class SFRegT : private SFRegTAddressHolder<RegAddr...> {
     public:
+        static_assert(sizeof...(RegAddr) <= 1u, "Expected no template arguments or one template argument");
+        using SFRegTAddressHolder<RegAddr...>::SFRegTAddressHolder;
+    private:
+        using SFRegTAddressHolder<RegAddr...>::mRegAddr;
+
+        constexpr volatile uint32_t& Register() const noexcept {
+            return *reinterpret_cast<volatile uint32_t*>(mRegAddr);
+        }
+    public:
+
         void Reset() const {
-            *(volatile uint32_t*)mRegAddr = 0;
+            Register() = 0;
         }
 
         void Set(uint32_t  Value) const {
-            *(uint32_t*)mRegAddr = Value;
+            Register() = Value;
         }
 
         uint32_t Get() const {
-            return *(volatile uint32_t*)mRegAddr;
+            return Register();
         }
 
         uint32_t  operator()() const { return Get(); }
@@ -89,64 +113,10 @@ namespace csSFRegs {
             UNUSED(tmpreg);
         }
 
-    };
-
-    // The constexpr SFReg is used for peripheral moduls with more than one instance (f.e. Usart)
-    // so they have different base addresses
-    class SFReg {
-    public:
-        constexpr SFReg(uintptr_t RegAddr) :
-            mRegAddr(RegAddr) {
-        }
-
-        void Reset() const {
-            *(volatile uint32_t*)mRegAddr = 0;
-        }
-
-        void Set(const uint32_t  Value) const {
-            *(volatile uint32_t*)mRegAddr = Value;
-        }
-
-        uint32_t Get() const {
-            return *(uint32_t*)mRegAddr;
-        }
-
-        uint32_t  operator()() const { return Get(); }
-
-        void setBit(const uint16_t BitPos) const {
-            setSFRBit(mRegAddr, BitPos);
-        }
-
-        void clrBit(const uint16_t BitPos) const {
-            clrSFRBit(mRegAddr, BitPos);
-        }
-
-        void setw1Bit(const uint16_t BitPos) const {
-            setw1SFRBit(mRegAddr, BitPos);
-        }
-
-        void setBit(const uint16_t BitPos, uint32_t Value) const {
-            setSFRBit(mRegAddr, BitPos, Value);
-        }
-
-
-        uint32_t getBit(const uint16_t BitPos) const {
-            return getSFRBit(mRegAddr, BitPos);
-        }
-
-        uint32_t getField(const uint16_t BitPos, const uint16_t BitWidth) const {
-            return getSFRField(mRegAddr, BitPos, BitWidth);
-        }
-
-        void setField(const uint16_t BitPos, const uint16_t BitWidth, uint32_t Value) const {
-            setSFRField(mRegAddr, BitPos, BitWidth, Value);
-        }
-
         void setMask(const uint32_t BitMask) const {
             setSFRMask(mRegAddr, BitMask);
         }
 
-    protected:
-        const uintptr_t mRegAddr;
+
     };
 }
